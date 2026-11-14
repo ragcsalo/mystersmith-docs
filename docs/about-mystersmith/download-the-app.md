@@ -56,4 +56,6 @@ If you see the "<i>The developer removed you from the test program</i>" message,
 
 ## Which version do I have?
 
-You see it in the app: **Settings → ACCOUNT SETTINGS → Current app version**. If your app was installed from a common installer, you can switch between **Stable** and **Experimental** there — the app offers the latest update of the version you chose right away. If it shows *(this build)*, your installer belongs to that version: to use the other one, install the other version's installer from this page.
+You see it at a glance on the app's home screen: the version number is **white** on the Stable version and **light blue** on the Experimental one. In **Settings → APP VERSION** (the first block) you see its name too.
+
+If it shows *(this build)*, your installer belongs to that version. To use the other one, tap it and choose **Get the ... version** — it opens the other version's installer (or use the links on this page). The new install replaces the app on your phone; it is a good idea to save a backup of your routines first.
