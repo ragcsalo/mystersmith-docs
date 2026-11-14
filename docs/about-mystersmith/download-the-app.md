@@ -56,6 +56,6 @@ If you see the "<i>The developer removed you from the test program</i>" message,
 
 ## Which version do I have?
 
-You see it at a glance on the app's home screen: the version number is **white** on the Stable version and **light blue** on the Experimental one. In **Settings → APP VERSION** (the first block) you see its name too.
+You see it at a glance on the app's home screen: the version number is **white** on the Stable version and **light blue** on the Experimental one. In **Settings → APP VERSION** (the first block) you see its name too, as the **Current release channel**.
 
-If it shows *(this build)*, your installer belongs to that version. To use the other one, tap it and choose **Get the ... version** — it opens the other version's installer (or use the links on this page). The new install replaces the app on your phone; it is a good idea to save a backup of your routines first.
+Tap **Release channel info → Show details** to compare the two versions. To use the other one, tap **Get the ... version** there — it opens the other version's installer (or use the links on this page). The new install replaces the app on your phone; it is a good idea to save a backup of your routines first.
