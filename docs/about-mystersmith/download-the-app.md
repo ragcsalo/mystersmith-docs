@@ -17,7 +17,7 @@ Each version has its own updates inside the app. Not sure? Choose **Stable**.
 
 The MysterSmith app is available as an APK installer download for Android. On the download page you find both versions — download **one** of them:
 
-[![](https://mystersmith.info/assets/images/Android_APK.png){ height=100 }](https://bsmagic.app/apps/mystersmith/)
+[![](https://mystersmith.info/assets/images/Android_APK.png){ height=100 }](https://bsmagic.app/apps/mystersmith/?platform=android)
 <br><br>
 
 Open the downloaded file to install it. If your phone asks, allow installing apps from **unknown sources**, and give your browser (e.g. Chrome) the permission to install apps.
@@ -26,15 +26,9 @@ Open the downloaded file to install it. If your phone asks, allow installing app
 
 ## On iOS
 
-You can install the MysterSmith app from TestFlight — each version has its own link:
+You can install the MysterSmith app from TestFlight. On the download page you find both versions, each with its own TestFlight link — install **one** of them:
 
-**Stable:**
-
-[![](https://mystersmith.info/assets/images/TestFlight.png){ height=100 }](https://testflight.apple.com/join/96mRQPZ4)
-
-**Experimental:**
-
-[![](https://mystersmith.info/assets/images/TestFlight.png){ height=100 }](https://testflight.apple.com/join/A4q5k1jQ)
+[![](https://mystersmith.info/assets/images/TestFlight.png){ height=100 }](https://bsmagic.app/apps/mystersmith/?platform=ios)
 <br><br>
 
 <div style="max-width: 100%;  margin-bottom: 20px;"><div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;"><iframe src="https://www.youtube.com/embed/-b_7drtn4PM?rel=0" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border:0;" allowfullscreen></iframe></div></div> 
