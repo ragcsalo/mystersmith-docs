@@ -9,7 +9,7 @@ MysterSmith comes in **two versions** (since v2.4.21) — choose the one that su
 | Updates | bug fixes now and then, new features about once a month (with a new main version) | every new feature as soon as it is ready, frequent updates |
 | Note | the recommended one | a brand new feature may still have a bug |
 
-Each version is a separate install, with its own updates inside the app. Not sure? Choose **Stable**.
+Each version has its own updates inside the app. Not sure? Choose **Stable**.
 
 ---
 
@@ -62,7 +62,7 @@ Tap **Release channel info → Show details** to compare the two versions.
 
 ## Switching to the other version
 
-The app itself doesn't switch: the other version is a separate install.
+The app itself doesn't switch: you install the other version. On iPhone / iPad, and on Android from Experimental to Stable, you don't need to uninstall the app (see the tips below). Otherwise:
 
 1. Save a backup of your routines.
 2. Uninstall the app.
