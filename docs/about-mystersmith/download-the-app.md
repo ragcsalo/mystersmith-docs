@@ -9,7 +9,7 @@ MysterSmith comes in **two versions** (since v2.4.21) — choose the one that su
 | Updates | bug fixes now and then, new features about once a month (with a new main version) | every new feature as soon as it is ready, frequent updates |
 | Note | the recommended one | a brand new feature may still have a bug |
 
-Every new main version reaches both, and each version gets its own updates inside the app. Not sure? Choose **Stable**.
+Each version is a separate install, with its own updates inside the app. Not sure? Choose **Stable**.
 
 ---
 
@@ -58,4 +58,13 @@ If you see the "<i>The developer removed you from the test program</i>" message,
 
 You see it at a glance on the app's home screen: the version number is **white** on the Stable version and **light blue** on the Experimental one. In **Settings → APP VERSION** (the first block) you see its name too, as the **Current release channel**.
 
-Tap **Release channel info → Show details** to compare the two versions. To use the other one, tap **Get the ... version** there — it opens the other version's installer (or use the links on this page). The new install replaces the app on your phone; it is a good idea to save a backup of your routines first.
+Tap **Release channel info → Show details** to compare the two versions.
+
+## Switching to the other version
+
+The app itself doesn't switch: the other version is a separate install.
+
+1. Save a backup of your routines.
+2. Uninstall the app.
+3. Install the other version from this page (or tap **Get the ... version** in **Settings → APP VERSION → Release channel info**).
+4. Start it, sign in, and restore your routines from the backup.
