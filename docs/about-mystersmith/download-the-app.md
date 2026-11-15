@@ -68,3 +68,6 @@ The app itself doesn't switch: the other version is a separate install.
 2. Uninstall the app.
 3. Install the other version from this page (or tap **Get the ... version** in **Settings → APP VERSION → Release channel info**).
 4. Start it, sign in, and restore your routines from the backup.
+
+!!! tip "Android: from Experimental to Stable"
+    When both versions have the same main version number, the Stable APK installs right over the Experimental one, so you don't need to uninstall. Your routines and settings stay, and the app downloads its own content at its first start. **Settings → APP VERSION → Release channel info** always shows the steps that apply to your phone.
