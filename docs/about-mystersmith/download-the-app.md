@@ -66,5 +66,7 @@ The app itself doesn't switch: you install the other version. On iPhone / iPad, 
 !!! tip "iPhone / iPad: no need to delete the app"
     Both versions are the same app in TestFlight. Open TestFlight, choose MysterSmith, and tap **Stop Testing**. Then open the other version's TestFlight link and install it. Your routines and settings stay.
 
+    Step by step, with pictures: [Switch from Stable to Experimental (iOS)](switch-to-experimental-ios.md)
+
 !!! tip "Android: from Experimental to Stable"
     When both versions have the same main version number, the Stable APK installs right over the Experimental one, so you don't need to uninstall. Your routines and settings stay, and the app downloads its own content at its first start. **Settings → APP VERSION → Release channel info** always shows the steps that apply to your phone.
