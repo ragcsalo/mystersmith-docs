@@ -5,7 +5,8 @@
   // All documented "What's new" versions, newest first.
   // Add a new line here whenever a version gets its own page.
   var VERSIONS = [
-    { label: "v2.3.94 (current)", path: "/about-mystersmith/whats-new/" },
+    { label: "v2.4.21 (current)", path: "/about-mystersmith/whats-new/" },
+    { label: "v2.3.94",           path: "/about-mystersmith/whats-new-v2-3-94/" },
     { label: "v2.3.71",           path: "/about-mystersmith/whats-new-v2-3-71/" },
     { label: "v2.3.61",           path: "/about-mystersmith/whats-new-v2-3-61/" },
     { label: "v2.3.51",           path: "/about-mystersmith/whats-new-v2-3-51/" },
