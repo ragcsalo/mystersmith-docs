@@ -1,9 +1,9 @@
 ---
 title: "What's new"
-date: 2026-11-09 18:00:00
+date: 2026-11-15 18:00:00
 ---
 
-# What's new in MysterSmith v2.3.94
+# What's new in MysterSmith v2.4.21
 
 !!! info "Add-ons and subscriptions on iPhone"
     To follow the App Store / TestFlight rules, the **iOS app doesn't show purchase links** for add-ons and subscriptions. You'll find everything here:
@@ -12,156 +12,96 @@ date: 2026-11-09 18:00:00
 
     Already bought something? Just sign in — everything you own is unlocked automatically, on iPhone too.
 
-**New since v2.3.91:** the clipboard, the WEB-screen, the BT Screen, notifications and sending data to other apps are **free for everyone** now, the **WEB-screen** got a complete makeover, the Settings page has **new sections**, and **auto-connect** became simpler: one switch per device. More below. :-)
-
-Since **v2.3.71**, MysterSmith has a new tool in the Transformer add-on, the **Indexed lists**: memorized decks, numbered lists and your own lookup tables. A lot of **new devices** joined too: the Magnetic Selfie Screen, a round color badge, the Iarvel Photo Album, the Color Match Taskmaster, the Labco UFO5 card reader, two 4-color e-ink tags, an instant photo printer and the Cosmos Connect remote. The **LED Mask** got its own picture editor and A.I. faces. Here are the highlights. :-)
+The big news of **v2.4.21**: MysterSmith now comes in **two versions** — **Stable** for your shows, and **Experimental** for trying out the new things first. Since **v2.3.94** there is more too: **ReaList** integration, **number variables** for the Text Buffer, a richer **Dictionary** add-on, new ways to **read the Text Buffer** from other apps, and colorful **dice**. Here are the highlights. :-)
 
 ---
 
-## Free for everyone (v2.3.94)
+## Two versions: Stable and Experimental
 
-These features needed an add-on so far — now **everybody** can use them:
+From v2.4.21 you choose how often your app changes:
 
-* **Copy to clipboard**, the **[WEB-screen](../user-guide/webscreen.md)**, the **BT Screen** and **Local notifications** (were: External Displays add-on)
-* **Send text to WEB API** and the **app integrations**: Inject, Goo, Motherboard, TimeSmith, Bridge, Elips, the InMind Wheel, Pi Revelations; the *open app*, *open custom URL scheme* and *run Shortcut* actions, and an NFC tag or a WEB-polling result opening a link or an app (were: API Access add-on)
+| | **Stable** | **Experimental** |
+|---|---|---|
+| For | your shows | trying out the new things |
+| Updates | bug fixes now and then, new features about once a month (with a new main version) | every new feature as soon as it is ready, frequent updates |
+| Note | the recommended one | a brand new feature may still have a bug |
 
-The add-ons cover less, but the important parts:
+Both versions get their **own updates inside the app**. The new features come to Stable too — tested, together, with the next main version. Not sure which one to choose? Choose **Stable**.
 
-* **[External Displays](../purchase-add-ons/external-displays.md)** — the real display devices: peek devices, e-ink screens, smartwatches...
-* **[API Access](../purchase-add-ons/api-access.md)** — the MysterSmith API, the local HTTP Socket server and the incoming mystersmith:// links (loading a routine with a link stays free). See [Custom URL scheme](../api/custom-url-scheme.md) for the details.
+!!! tip "v2.4.21 is a new installer version"
+    When your app offers v2.4.21, install it from the **[download page](download-the-app.md)**: on Android download the APK of your version, on iPhone / iPad open its TestFlight link. On iPhone the TestFlight link you used so far is the **Stable** version, so you land there by default.
 
----
+**Which version do I have?** You see it at a glance on the app's home screen: the version number is **white** on the Stable version and **light blue** on the Experimental one. In **Settings → APP VERSION** you see its name too, as the **Current release channel**. Tap **Release channel info → Show details** to compare the two versions.
 
-## The new WEB-screen
+**Switching to the other version:** the app doesn't switch by itself — you install the other version. **Settings → APP VERSION → Release channel info** always shows the steps for your phone:
 
-The [WEB-screen](../user-guide/webscreen.md) shows your texts in any browser — and now it is a modern page in dark blue and gold, which can be **installed as a fullscreen app** on iPhone and Android:
-
-* **Fullscreen** or a **small peek screen** (top, middle or bottom)
-* text **size**, **color** and **opacity**
-* **Touch to peek**, **Vertical phone only** and **Hide peek after X seconds**
-* **playing cards** shown as real card faces (or as 4♥)
-* the screen stays awake while it is open
-
-It works with my other apps too (PeekSmith, TimeSmith, CubeSmith...). How to set it up and install it: [The WEB-screen](../user-guide/webscreen.md).
+* **iPhone / iPad:** no need to delete the app, your routines and settings stay — see the step-by-step guide with pictures: **[Switch from Stable to Experimental (iOS)](switch-to-experimental-ios.md)**.
+* **Android:** from Experimental to Stable (with the same main version number) the Stable APK installs right over the app. The other way round: save a backup of your routines, uninstall the app, install the other version and restore your routines. Details: **[Download the app](download-the-app.md#switching-to-the-other-version)**.
 
 ---
 
-## Settings: new sections (v2.3.94)
+## ReaList (v2.4.11 – v2.4.12)
 
-* **MYSTERSMITH API** (below MY ACTIONS) — your MysterSmith API key and URL, and the HTTP Socket server.
-* **APP INTEGRATIONS** — Inject, Bridge, Goo, Motherboard, TimeSmith and Elips settings in one place.
-* **SEND TO APPS & API** (was SEND TO API) — Send text to WEB API and its two encode switches.
-* **OUTPUT OPTIONS** (was EXTERNAL DISPLAYS) — clipboard, WEB-screen, BT Screen, notifications.
-* **WEAROS WATCH** — its own section, like the Apple Watch: *Use WearOS watch* and *Motion sensor*.
-* **Use proxy for A.I. requests** moved to **A.I. FEATURES**.
+MysterSmith now works together with the **ReaList** app (**SETTINGS → APP INTEGRATIONS**):
 
----
+* **Your ReaList ID** — for the new action **send last NUMBER to ReaList**: it sends the **last number** of the Text Buffer to ReaList in the background (*"forty two"* is sent as `42`).
+* **Your ReaList PIN** — your current pairing PIN from the ReaList app. With it, the new actions **ReaList pairing URL to clipboard** and **ReaList pairing URL to QR code** make the pairing link for the spectator's phone; the QR code is shown on the BLACK screen, ready to be scanned.
 
-## Auto-connect: one switch per device (v2.3.93)
-
-The four *Auto-connect devices* options (All nearby, My saved devices, Saved for this routine, Custom) are gone. Now **every device has its own Auto-connect switch** (in its settings panel): what is switched on connects by itself — even when it is not advertising at the moment, the app keeps trying in the background. A new **Auto-connect new devices** switch in MY DEVICES decides what happens with a device you connect for the first time.
-
-The switches are saved with your [routines](../user-guide/routines.md), so every routine can connect its own devices. Your old routines are converted automatically the first time you load them. See [Display devices](../user-guide/display-devices.md).
+More: [WEB-polling and Send to API](../user-guide/web-polling-and-send-to-api.md).
 
 ---
 
-## New: Indexed lists (Transformer add-on)
+## Number variables (v2.4.11)
 
-Your own tables of **index + value** pairs, in **Settings → Transform / process → INDEXED LISTS**. Two new actions look up the last text of the [Text Buffer](../user-guide/text-buffer.md) in a list, and add the other half of the pair to the Text Buffer:
+Next to `#TEXT`, `#TXT1`, `#LAST1`... the Text Buffer has **number variables** now — they skip every text that is not a number:
 
-* **convert index to value (from list)** — e.g. the spectator names a number, *7* becomes *A♠*
-* **convert value to index (from list)** — e.g. the spectator names a card, *Ace of Spades* becomes *7*
+* `#NUMBER` — the last number in the buffer
+* `#NUM1` .. `#NUM9` — the numbers from the oldest
+* `#LASTNUM1` .. `#LASTNUM9` — the numbers from the newest
 
-Three kinds of lists:
-
-* **Card stack** — 52 cards, numbered 1–52. Start from a built-in stack (F.R.O.E. by Benke, Si Stebbins, Mnemonica, Nikola, Aronson, Osterlind, DaOrtiz, Crypto, 8 kings) or enter your own. Write the cards as `5C`, `4h`, `QS`, `3 of hearts` or `King of Clubs`, or **paste** a whole list from the clipboard. The list shows them as red and black **4♣**, and marks the duplicates.
-* **Numbered list** — your values, numbered automatically: 1, 2, 3...
-* **Custom list** — any index and any value, e.g. *aries → March*.
-
-Numbered and custom lists can be **pasted** from the clipboard too (since v2.3.93), one item per line: `apple` or `1,apple` for a numbered list, `index,value` for a custom list (e.g. `red,alert`).
-
-The result is a normal Text Buffer text, so it goes to your display devices, and **Action after conversion** can run the next step. The full guide: [Indexed lists](../user-guide/indexed-lists.md).
+A spoken *"forty two"* counts too: `#NUMBER` is `42`. Use them in templates, A.I. prompts, WEB API URLs and everywhere else the variables work. More: [The Text Buffer](../user-guide/text-buffer.md#variables-using-the-buffer-anywhere).
 
 ---
 
-## New devices
+## Dictionary add-on (v2.3.99)
 
-Switch them on in **Settings → MY DEVICES → Enable/disable BT devices**, connect them in MY DEVICES, and tap **Settings** at a connected device for its own settings panel. The full list: [Supported devices](../user-guide/supported-devices.md).
+The [Dictionary API](../purchase-add-ons/dictionary-api.md) add-on knows more:
 
-### Selfie Screen (Magnetic Selfie Screen TP02)
-
-A small color screen made for selfies, now a hidden **peek display**:
-
-* **Peek text**, **Peek images** (Image Buffer pictures, A.I. drawings...) and **Peek drawings**: what is drawn on an impression board, a pen or the Doodle screen appears on it live.
-* **Picture brightness** and **Blue light filter**, to dim and warm up the pictures.
-
-### LCD badge (DG01 round color badge)
-
-A round color touch-screen badge, with actions for handwriting, Doodle drawing, playing card, ESP symbols, emoji, dice, magic square, last photo and Image Buffer pictures. **CUSTOMIZE DISPLAY** sets the look of each one, with a live preview.
-
-### Iarvel Photo Album (Inner Vision PRO)
-
-The album tells MysterSmith which page the spectator stops at:
-
-* Three photo sets: **Places**, **Celebrities** or your own **Custom** photos (change any picture and name, or reset them to the original).
-* The chosen photo's **name** goes into the Text Buffer, and the photo can appear on the BLACK SCREEN and in the Image Buffer (action: *display InnerVision photo*), or even become the background of the fake lockscreen.
-* Every photo can have its own action, plus an **Action after photo selected**. (Actions other than the Text Buffer need the [Advanced Input Methods](../purchase-add-ons/advanced-inputs.md) add-on or a subscription.)
-
-### Color Match Taskmaster
-
-The holder of 6 pens: when the spectator **takes out a pen**, its color goes into the Text Buffer (free). You can rename the 6 colors, and choose any other action for it with the Advanced Input Methods add-on or a subscription.
-
-### Labco UFO5 (RFID card reader)
-
-Its cards work like NFC tags: the card's number, or your own **custom card value**, goes into the Text Buffer.
-
-### More devices
-
-* **E-ink tags:** the **XTE** 4-color e-ink badge and the **FindXeink F20** 4-color e-ink display.
-* **Color photo printer:** a new instant (polaroid style) color printer.
-* **Cosmos Connect** remote (by Umesh): 12 buttons, with the same input modes as the other remotes (Advanced Input Methods add-on). See [Remotes](../user-guide/remotes-and-volume-buttons.md).
+* **inflected forms** of a word (e.g. *aardvarks* is found as *aardvark*)
+* **Dictionary: thesaurus** — a synonym of the word, with its location in the dictionary
+* **Dictionary: get movie/book** — a movie and a book with the word in the title
+* the hidden word, and the new results in the API's text and JSON answers too
 
 ---
 
-## LED Mask
+## Read any Text Buffer item from other apps (v2.3.96)
 
-The LED Mask (Shining App Mask) got a lot of new features:
-
-* A **settings panel** with brightness, scrolling speed, **Peek text** (as scrolling text) and tests, and **CUSTOMIZE DISPLAY** for the playing card, ESP symbols, emoji, peek text and Image Buffer pictures.
-* A **picture editor**, and your own **Local mask gallery**.
-* **A.I. faces:** *generate A.I. mask image* draws a face for the Text Buffer's word (Gemini or OpenAI), with its eyes in the mask's eye holes. The faces can be saved to the gallery automatically.
-* New actions: built-in picture / animation #, DIY picture #, *save Mask picture to DIY slot #*, and **next / previous** mask from the gallery, the DIY slots or the built-in pictures.
+The local **HTTP Socket** server can now give back **any text** of the Text Buffer, not only the last one: the oldest (`/text/get/txt1`), the newest (`/text/get/last1`), the one before it (`/text/get/last2`)... See [HTTP Socket](../api/http-socket.md#read-any-text-from-the-textbuffer).
 
 ---
 
-## New add-ons
+## Dice in color (v2.3.96)
 
-Two features that were only for subscribers can now be bought on their own too:
-
-* **[Prediction Photo](../purchase-add-ons/prediction-photo.md)** — save a picture to your phone's gallery as if it had been taken earlier (now, days ago, or at a time the spectator named).
-* **[Image Template Editor](../purchase-add-ons/image-templates.md)** — design pictures with backgrounds, images and texts (see [Image templates](../user-guide/image-templates.md)).
-
-As always, both are included in every [subscription plan](../subscriptions/subscription-plans.md).
+* **Bluetooth dice:** a new **Show values in color** option.
+* **PeekSmith 3** and **Selfie Screen:** a new **Show dice images** setting — the dice are shown as pictures, not as numbers.
 
 ---
 
 ## More
 
-* **SEND TEXT/NUMBERS:** a new **Auto send after** option — send the text X seconds after the last change, or every character / digit immediately (also when typed with a remote).
-* **Keychains:** an **Orientation** setting (portrait / upside down / turn left / turn right) in CUSTOMIZE DISPLAY for every item, on all keychain models.
-* **BLACK SCREEN:** a new **Show A.I. drawings in inverse** switch (on by default, as before).
-* **Peek displays:** results that don't go into the Text Buffer (calculator results, InMind, dictionary info, the last passcode...) now also appear on the Lumen, Iarvel, MrCard and Selfie Screen peek displays, not only on the PeekSmith.
-* **Reinkstone case (iOS):** its own settings panel, with display details and a *dice to Reinkstone* action.
-* **Your devices:** using the app on more than 3 phones/tablets at the same time only gives a warning now.
-* **Subscriptions:** you can change your plan on your account page — move to a higher plan, or switch to quarterly billing. See *Changing your plan* on your plan's page, e.g. [PREMIUM](../subscriptions/premium-subscription.md#changing-your-plan).
-* **Selfie Screen:** found on iPhone also when it was paired before, and a screen that got stuck recovers by itself (v2.3.92–93).
-* **Your API keys and IDs:** a key you change on one phone is no longer overwritten by the old one from your other phone at the next sync.
-* **Settings:** hidden sections no longer leave empty gaps on the Settings page.
-* plus many smaller fixes across the app (voice commands, saved devices of a routine, printers and more).
+* **WEB-polling:** the same data (e.g. from Elips) is no longer saved again and again.
+* **Inversion Board:** images from the Image Buffer follow the **Doodle orientation** setting.
+* **Auto-connect:** the switch of an Iarvel / Pitata impression board is always saved now.
+* **HID remotes:** fixed a bug in **Swipe** mode.
+* **Notifier:** every device named like *NOTIFI…* is found now.
+* **Text recognition:** the **Recognition method** setting is only shown for the A.I. engines (not for Digital Ink).
+* plus many smaller fixes across the app.
 
 ---
 
 Enjoy the update — and as always, thank you for using MysterSmith! :-)
+
+The previous release: [What's new in v2.3.94](whats-new-v2-3-94.md).
 
 <br>
 
