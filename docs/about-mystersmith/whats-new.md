@@ -1,9 +1,9 @@
 ---
 title: "What's new"
-date: 2026-11-15 18:00:00
+date: 2026-11-17 18:00:00
 ---
 
-# What's new in MysterSmith v2.4.21
+# What's new in MysterSmith v2.4.26
 
 !!! info "Add-ons and subscriptions on iPhone"
     To follow the App Store / TestFlight rules, the **iOS app doesn't show purchase links** for add-ons and subscriptions. You'll find everything here:
@@ -12,7 +12,26 @@ date: 2026-11-15 18:00:00
 
     Already bought something? Just sign in — everything you own is unlocked automatically, on iPhone too.
 
-The big news of **v2.4.21**: MysterSmith now comes in **two versions** — **Stable** for your shows, and **Experimental** for trying out the new things first. Since **v2.3.94** there is more too: **ReaList** integration, **number variables** for the Text Buffer, a richer **Dictionary** add-on, new ways to **read the Text Buffer** from other apps, and colorful **dice**. Here are the highlights. :-)
+The big news of **v2.4.21**: MysterSmith now comes in **two versions** — **Stable** for your shows, and **Experimental** for trying out the new things first. Since **v2.3.94** there is more too: **ReaList** integration, **number variables** for the Text Buffer, a richer **Dictionary** add-on, new ways to **read the Text Buffer** from other apps, and colorful **dice**. And **v2.4.26** brings important **bug fixes** to both versions, and new features to the Experimental one. Here are the highlights. :-)
+
+---
+
+## v2.4.26: bug fixes (Stable and Experimental)
+
+* **Auto-connect:** a device that the app only **finds nearby** is no longer saved to your routine, and it **never connects by itself**. So loading a routine no longer connects every device around you. *Auto-connect new devices* (in **MY DEVICES**) now means: a device you connect **by hand** for the first time gets its own Auto-connect switch turned on.
+* **Liene color printer on iPhone:** fixed a connection issue.
+* **Lumen PRO verification** through the **Impra** app works again.
+
+## v2.4.26: new in the Experimental version
+
+These are in the **Experimental** version now — the Stable version gets them with its next main version:
+
+* **Saved devices for routine** (Settings → **MY DEVICES**) — see every device your routine remembers: its original name, nickname, ID, device type and **Auto-connect** switch (you can change it right there), and a **Remove from this routine** button for the devices you don't use.
+* **REPLACE TEXT** (Settings → Transform / Process, [Transformer add-on](../purchase-add-ons/transformer.md)) — your own replace rules: *replace X with Y* rows done in their order, a letter case change (lowercase, UPPERCASE, Title Case) and URL encoding, with `#LB` for a line break and `#SP` for a space. The new action **Replace text (by rule)** changes the last text of the Text Buffer with the rule of the given #ID, and each rule can run its own action after it.
+* **last text to Hydra Pro** — a new action that sends the last text of the Text Buffer to the Hydra Pro app on the same phone (through its Local API).
+* **MysterBox Watch** — the 2.06" watch version of the [MysterBox](../user-guide/mysterbox.md), with silent vibration cues.
+
+Not sure which version you have, or want to switch? See below. :-)
 
 ---
 
