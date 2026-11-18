@@ -85,14 +85,14 @@ Some actions need a number — they ask for it right away: *load routine (settin
 
 The **Condition** chip (the first chip in the action picker) opens two rows:
 
-* **Only if Text Buffer has** — *any* or **exactly** 1–20 items
-* **and Image Buffer has** — *any* or **exactly** 1–9 images
+* **Only if Text Buffer has** — *any*, **exactly** or **at least** 1–20 items
+* **and Image Buffer has** — *any*, **exactly** or **at least** 1–9 images
 
-With a condition, the action runs **only if the buffer has exactly that many items** — otherwise **nothing happens** (silently, no message). *any* means: no check.
+With a condition, the action runs **only if the buffer has exactly (or at least) that many items** — otherwise **nothing happens** (silently, no message). *any* means: no check. Set the number with **−** / **+**, then **tap the value** to switch between *exactly* and *at least* (since v2.4.26).
 
 **Example — print after the third word:** three spectators write a word, one after the other. Set **Action after text recognition** to *handwriting to printer* with the condition **Only if Text Buffer has exactly 3**. The first two recognitions print nothing — the third one does. (Switch on *Clear buffer on ROUTINE START* in the Text Buffer settings, so every show starts from zero.)
 
-* The condition is shown next to the action's name on the Settings page: *handwriting to printer **(3)***, *image buffer to Prism **(2 img)***, *show last text **(3, 2 img)***.
+* The condition is shown next to the action's name on the Settings page: *handwriting to printer **(3)***, *image buffer to Prism **(2 img)***, *show last text **(3, 2 img)***. *At least* gets a plus sign: ***(4+)***.
 * It works with **every** trigger: volume buttons, remotes, gestures, device buttons, *Action after ...*, watches.
 * It is saved with the routine.
 * While a condition is set, the chip stays open (red), so you always see it. Set both rows back to *any* to remove it.
