@@ -45,6 +45,17 @@ Here is a video where I'm explaining how to swipe to any of the 12 numbers:
 Please click on the thumbnails to view the images: 
  
 <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 20px 0;"><a href="/assets/gallery/11/clock_swipe_arrows.jpg" class="glightbox" data-gallery="gallery-11" data-description=""><img src="/assets/gallery/11/clock_swipe_arrows.jpg" alt="" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px; cursor: zoom-in;"></a><a href="/assets/gallery/11/clock_swipe_directions.jpg" class="glightbox" data-gallery="gallery-11" data-description=""><img src="/assets/gallery/11/clock_swipe_directions.jpg" alt="" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px; cursor: zoom-in;"></a></div> 
+
+### Playing cards
+
+Set the SWIPE SCREEN's **Input method** to *playing cards*. A card is the **suit**, then the **value** with the clock swipe (1 = Ace, 11 = Jack, 12 = Queen):
+
+* **The suit:** UP = 1st suit, RIGHT = 2nd, DOWN = 3rd, LEFT = 4th of the **Suit order** (*SHCD*: spades, hearts, clubs, diamonds; or *CHSD*).
+    * **Suits with 2x swipe** ON (the default): swipe the suit direction **twice** (UP UP = spades). Two different swipes are no suit: start again. This keeps the *Swipe UP-DOWN / DOWN-UP / LEFT-RIGHT / RIGHT-LEFT* actions safe — they can never be a suit by accident.
+    * **Suits with 2x swipe** OFF: **one** swipe is the suit. The four *UP-DOWN / ...* actions are hidden and do nothing in this mode (they still work with the number input methods).
+* **The King:** swipe only the suit, then wait — the King is added after **Finalize King after** (seconds).
+
+Example (SHCD, 2x swipe): RIGHT RIGHT, then UP RIGHT = **Ace of hearts**; LEFT LEFT and wait = **King of diamonds**.
  
  
  
