@@ -342,6 +342,7 @@ An action shows up in the app's action picker only when you can use it: when the
 | send last NUMBER to ReaList | `number_to_realist` |  |
 | ReaList pairing URL to clipboard | `realist_pairing_to_clipboard` |  |
 | ReaList pairing URL to QR code | `realist_pairing_to_qr` |  |
+| Download last Flitch image | `download_flitch_image` | Your Flitch ID |
 | show last Inject result | `last_inject_buffer` |  |
 | show Pi Revelations numbers | `show_pi_revelations` |  |
 | Pi numbers to handwriting | `pi_numbers_to_doodle` |  |
