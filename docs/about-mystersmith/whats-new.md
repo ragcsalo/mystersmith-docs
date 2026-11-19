@@ -29,13 +29,15 @@ The big news of **v2.4.21**: MysterSmith now comes in **two versions** — **Sta
 * **Liene color printer on iPhone:** fixed a connection issue.
 * **Lumen PRO verification** through the **Impra** app works again.
 
-## v2.4.26: new in the Experimental version
+## v2.4.24 – v2.4.27: new in the Experimental version
 
 These are in the **Experimental** version now — the Stable version gets them with its next main version:
 
 * **REPLACE TEXT** (Settings → Transform / Process, [Transformer add-on](../purchase-add-ons/transformer.md)) — your own replace rules: *replace X with Y* rows done in their order, a letter case change (lowercase, UPPERCASE, Title Case) and URL encoding, with `#LB` for a line break and `#SP` for a space. The new action **Replace text (by rule)** changes the last text of the Text Buffer with the rule of the given #ID, and each rule can run its own action after it.
 * **last text to Hydra Pro** — a new action that sends the last text of the Text Buffer to the Hydra Pro app on the same phone (through its Local API).
 * **MysterBox Watch** — the 2.06" watch version of the [MysterBox](../user-guide/mysterbox.md), with silent vibration cues.
+* **Condition: "at least"** — a trigger's buffer condition can be *at least N* items too, not only *exactly N*: tap the value in the action picker's **Condition** rows to switch. On the Settings page it shows as ***(4+)***. See [Triggers and actions](../user-guide/triggers-and-actions.md#condition-run-an-action-only-at-the-right-moment).
+* **SWIPE playing cards** — two new options on the SWIPE SCREEN with the *playing cards* input method: **Suits with 2x swipe** (ON: the suit is two equal swipes, as before; OFF: one swipe is the suit, and the up-down / down-up / left-right / right-left actions are off) and **Finalize King after** (how long to wait after a suit alone before it becomes a King). See [The SWIPE method](../user-guide/swipe.md#playing-cards).
 
 Not sure which version you have, or want to switch? See below. :-)
 
