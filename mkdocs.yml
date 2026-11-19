@@ -64,6 +64,7 @@ nav:
     - Getting started: user-guide/getting-started.md
     - Routines: user-guide/routines.md
     - Triggers and actions: user-guide/triggers-and-actions.md
+    - Supported devices: user-guide/supported-devices.md
   - Input:
     - Text recognition: user-guide/text-recognition.md
     - A.I. text and drawing recognition: user-guide/ai-recognition.md
@@ -88,7 +89,6 @@ nav:
     - PeekBoard firmware update: user-guide/peekboard-firmware-update.md
   - Connections:
     - WEB-polling and Send to API: user-guide/web-polling-and-send-to-api.md
-- Supported devices: user-guide/supported-devices.md
 - Purchase add-ons:
   - THE ORDER PAGE: purchase-add-ons/order-page.md
   - WEB-doodle: purchase-add-ons/web-doodle.md
