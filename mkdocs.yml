@@ -85,6 +85,7 @@ nav:
     - Display devices: user-guide/display-devices.md
     - Printers: user-guide/printers.md
     - The WEB-screen: user-guide/webscreen.md
+    - Virtual Dice: user-guide/virtual-dice.md
     - MysterBox: user-guide/mysterbox.md
     - PeekBoard firmware update: user-guide/peekboard-firmware-update.md
   - Connections:

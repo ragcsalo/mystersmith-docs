@@ -105,7 +105,7 @@ Actions: **calculator value to Text Buffer**, **display forced number**.
 
 ## The input screens (in short)
 
-* **DICE SCREEN** — the connected smart dice, large, on a black screen (settings in **DICE INPUT**: *Routine START*, *Show dice values*, *Show peek screen*, gestures). The values go into the Text Buffer with *finalize dice values*, *dice total / ascending / descending to Text Buffer*.
+* **DICE SCREEN** — the connected smart dice, large, on a black screen (settings in **DICE INPUT**: *Routine START*, *Show dice values*, *Show peek screen*, gestures). The values go into the Text Buffer with *finalize dice values*, *dice total / ascending / descending to Text Buffer*. See also the 3D [Virtual Dice](virtual-dice.md) screen.
 * **SWIPE INPUT** — the clock-swipe screen: see [The SWIPE method](swipe.md).
 * **MORSE INPUT** — tap = dot, swipe = dash; the finished text goes into the Text Buffer (*Auto-complete when idle*, *Display on screen*, *Enable vibrations*, *Action after text finalized*; 2-finger tap / swipe / long press). Exit: hold one finger for 2 s.
 * **THUMBWRITER** — you write letters secretly with your thumb on a black screen, and the app recognizes them (*Swami / thumbwriter* settings: drawing color and stroke, screen visibility, *Finalize entry after*, *Recognize text after*, gestures). Exit: two 2-finger swipes up or down.

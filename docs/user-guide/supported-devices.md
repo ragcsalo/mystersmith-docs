@@ -110,6 +110,7 @@ Used by the **DICE INPUT** feature:
 * GoDice
 * BLE Dice
 * Pitata Dice
+* Iarvel Mystery Watch (dice mode)
 
 <br>
 
