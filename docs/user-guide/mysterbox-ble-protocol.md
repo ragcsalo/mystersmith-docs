@@ -53,7 +53,7 @@ After a reconnect, the screen still shows what it showed before.
 Read the **Status** characteristic after connecting. It is one line of text, for example:
 
 ```
-MysterBox 0.11.1 sd=1 root=/sdcard/mb imu=1 face=1 bat=87% 4012mV chg usb audio=1 vol=30 rot=0 board=amoled206 res=410x502 motor=1 heap=6981k
+MysterBox 0.11.3 sd=1 root=/sdcard/mb imu=1 face=1 bat=87% 4012mV chg usb audio=1 vol=30 rot=0 board=amoled206 res=410x502 motor=1 inv=0 mot=1 heap=6981k
 ```
 
 | Field | Meaning |
@@ -65,10 +65,12 @@ MysterBox 0.11.1 sd=1 root=/sdcard/mb imu=1 face=1 bat=87% 4012mV chg usb audio=
 | `bat=` | battery percent and millivolts, `chg` while charging, `usb` when powered over USB |
 | `sd=`, `root=` | microSD card present, and where files are stored |
 | `imu=`, `face=` | motion sensor present, current position (see Event `0x20`) |
+| `mot=` | `1` = the motion sensor is running now (see setting key 1) |
+| `inv=` | `1` = Mr.Boxy is in inverse colors |
 | `audio=`, `vol=` | speaker present, volume 0–100 |
 | `rot=` | text rotation set with `0x0F` |
 
-Read the fields by name, not by position: new fields may appear in later firmware versions. Use the version for feature checks, for example the *happy* robot emotion needs 0.10.6 or newer, vibration 0.11.0. **Older firmware** (before 0.11.0) has no `board=`, `res=` or `motor=`. Treat that as the 1.8″ box: 368 × 448, no motor.
+Read the fields by name, not by position: new fields may appear in later firmware versions. Use the version for feature checks, for example the *happy* robot emotion needs 0.10.6 or newer, vibration 0.11.0. `inv=` and `mot=` and the `0x0C` settings need 0.11.2 or newer. **Older firmware** (before 0.11.0) has no `board=`, `res=` or `motor=`. Treat that as the 1.8″ box: 368 × 448, no motor.
 
 ---
 
@@ -162,7 +164,7 @@ Sounds play one after the other. Each one sends **Event `0x23`** when it ends. M
 
 | Opcode | Parameters | Effect |
 |---|---|---|
-| `0x0D` | `n` | Mr.Boxy and modes: 0 off (black screen), 1 robot face on, 2 confused, 3 excited, 4 angry, 5 sad, 6 surprised, 7 neutral, 8 react to movement (default), 9 ignore movement, 10 love, 11 next emotion, 12 Pitata Dice screen, 13 BLE Dice screen, 14 open the mode menu, 15 happy |
+| `0x0D` | `n` | Mr.Boxy and modes: 0 off (black screen), 1 robot face on, 2 confused, 3 excited, 4 angry, 5 sad, 6 surprised, 7 neutral, 8 react to movement (default), 9 ignore movement, 10 love, 11 next emotion, 12 Pitata Dice screen, 13 BLE Dice screen, 14 open the mode menu, 15 happy, 16 inverse colors on, 17 inverse colors off (saved) |
 | `0x1E` | `rank suit` | playing card in the robot's eyes for 5 seconds: rank 1 (A) … 13 (K), suit 1 ♣, 2 ♥, 3 ♠, 4 ♦; 0 = random |
 | `0x1F` | – | save a screenshot to the microSD card |
 
@@ -182,8 +184,19 @@ Examples: `10 1E` = one 300 ms buzz; `10 0F 0F 0F` = two short buzzes.
 
 | Opcode | Parameters | Effect |
 |---|---|---|
-| `0x16` | `hz` (0 = off, max 100) | raw motion stream on the IMU characteristic |
+| `0x16` | `hz` (0 = off, max 100) | raw motion stream on the IMU characteristic (switches the motion sensor on while it runs) |
 | `0x17` | – | ask for the battery: answer Event `0x22` |
+
+### Settings
+
+`0x0C` + `key` + `value` (firmware 0.11.2 or newer):
+
+| Key | Values | Setting |
+|---|---|---|
+| `1` | 0 off, 1 on, 2 back to the device setting | **motion sensor**. Off saves battery: no position or shake events, and the robot ignores movement. Your choice lasts until you disconnect; then the device's own setting applies again (mode menu > Settings, default on). Switch it on only if your app uses the motion events |
+| `2` | 0 / 1 | **inverse** robot colors (saved), same as `0x0D 16` / `17` |
+
+Unknown keys are ignored. Example: `0C 01 00` switches the motion sensor off.
 
 ---
 

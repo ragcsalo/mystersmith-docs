@@ -111,7 +111,7 @@ The installer page also shows the **release notes** of every version. The versio
 | **BOOT** hold for 1 second | opens the **mode menu**, from anywhere |
 | **BOOT** short press | volume **+10 %** (on the dice screens: brightness **+**) |
 | **PWR** short press | volume **−10 %** (on the dice screens: brightness **−**) |
-| **BOOT** double press | robot ↔ **Pitata Dice** screen |
+| **BOOT** double press | on the robot screen: **inverse** robot on / off (black eyes on white) |
 | **PWR** double press | robot ↔ **BLE Dice** screen |
 | **BOOT + PWR** together | saves a **screenshot** to the SD card (with a camera sound) |
 
@@ -129,8 +129,9 @@ Hold **BOOT** for one second, anywhere, to open the menu:
 * **Pitata Dice** &ndash; live display of the three Pitata dice
 * **BLE Dice** &ndash; live display of up to five BLE dice
 * **Standby** &ndash; the start screen, waiting for the app. When the app is connected, the screen stays black.
+* **Settings** &ndash; switch the **motion sensor** on or off (off saves battery, but the robot no longer reacts to movement), and the **inverse** robot (black eyes on a white screen). MysterBox remembers both.
 
-Tap a line to choose it. You can also step with **BOOT** (or swipe up / down) and choose with **PWR**. Holding **BOOT** again closes the menu and returns to where you were.
+Tap a line to choose it. You can also step with **BOOT** (or swipe up / down) and choose with **PWR**. Holding **BOOT** again closes the menu and returns to where you were; after 10 seconds without a choice it closes by itself. The bottom line shows the firmware version and the battery level.
 
 <!-- GALLERY: the mode menu -->
 
@@ -164,7 +165,7 @@ A die shows **?** until it is seen for the first time, and fades out when it has
 
 !!! note
 
-    The two dice types have separate screens, so they never mix. Open them from the mode menu, or with a double press of **BOOT** (Pitata) or **PWR** (BLE Dice) on the robot screen.
+    The two dice types have separate screens, so they never mix. Open them from the mode menu (BLE Dice also with a double press of **PWR** on the robot screen). A double press of either button takes you back to the robot.
 
 <!-- GALLERY: Pitata Dice screen next to the real dice, BLE Dice screen with five dice -->
 
