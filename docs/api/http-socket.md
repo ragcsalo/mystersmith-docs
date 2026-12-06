@@ -43,6 +43,18 @@ The text is sent to your connected peek display, added to the TextBuffer, and sh
 
 **JSON response:** `{"success":true,"message":"Received: {\"text\":\"Hello World\"}"}`
 
+### Sending in a POST body
+
+`/data` also reads the parameters from the body of a **POST** request (new in December 2026) – handy for apps that can only send JSON, e.g. a *Custom API* setting:
+
+* **JSON:** `{"text": "CAKE"}` – every key is a parameter, like in the URL (`{"text": "CAKE", "action": "vibrate_short"}`)
+* **Form data:** `text=CAKE`
+* **Plain text:** `CAKE` – the whole body is the text
+
+If a parameter is both in the URL and in the body, the **body wins** – so a placeholder left in the URL (like `?text=$text`) does not matter.
+
+**Example:** POST to `http://localhost:62369/data` with the body `{"text": "CAKE"}`
+
 ### Trigger actions
 
 **URL:** `http://localhost:62369/data?action={ACTIONS}`
