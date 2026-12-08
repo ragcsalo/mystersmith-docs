@@ -21,7 +21,7 @@ MysterBox is a plain **Bluetooth Low Energy GATT peripheral**. No pairing, no bo
 
 ## Services and characteristics
 
-* Advertised name: **`MysterBox`** (both boards)
+* Advertised name: **`MysterBox`** on the box; **`MysterBox Watch XXXX`** on the watch from firmware 0.12.1 (`XXXX` = the last two bytes of the BLE address in hex, for example `MysterBox Watch 7886`; older watch firmware advertises `MysterBox`)
 * Service UUID: **`7a1d0001-3b6e-4f2a-9c4d-2e8f1a5b0c01`**
 
 | Characteristic | UUID | Properties | Use |
@@ -38,7 +38,7 @@ Writes to **Command** and **Transfer** go into **one common queue** and run in e
 
 ### Connecting step by step
 
-1. **Scan** without a service filter and match the exact name **`MysterBox`**. Several boxes can advertise at the same time, so show the address too if you let the user choose.
+1. **Scan** without a service filter and accept the name **`MysterBox`** or any name starting with **`MysterBox `** (with a space). Several boxes can advertise at the same time, so show the address too if you let the user choose.
 2. **Connect**, and on Android request **MTU 512**. iOS negotiates the MTU by itself.
 3. **Subscribe** to the **Event** notifications.
 4. Send your settings, for example brightness `0x03`, text size `0x05`, rotation `0x0F` and volume `0x0B`.
@@ -53,7 +53,7 @@ After a reconnect, the screen still shows what it showed before.
 Read the **Status** characteristic after connecting. It is one line of text, for example:
 
 ```
-MysterBox 0.11.3 sd=1 root=/sdcard/mb imu=1 face=1 bat=87% 4012mV chg usb audio=1 vol=30 rot=0 board=amoled206 res=410x502 motor=1 inv=0 mot=1 heap=6981k
+MysterBox 0.12.0 sd=1 root=/sdcard/mb imu=1 face=1 bat=87% 4012mV chg usb audio=1 vol=30 rot=0 board=amoled206 res=410x502 motor=1 inv=0 mot=1 pwr=1 pdbg=0 slp=55% wk=40 bsy=0% heap=6981k
 ```
 
 | Field | Meaning |
@@ -67,6 +67,8 @@ MysterBox 0.11.3 sd=1 root=/sdcard/mb imu=1 face=1 bat=87% 4012mV chg usb audio=
 | `imu=`, `face=` | motion sensor present, current position (see Event `0x20`) |
 | `mot=` | `1` = the motion sensor is running now (see setting key 1) |
 | `inv=` | `1` = Mr.Boxy is in inverse colors |
+| `pwr=` | `1` = power saving is on (setting key 3) |
+| `slp=`, `bsy=` | diagnostics since the previous Status read: % of time in light sleep, % at full speed (`pdbg=` and `wk=` are for debugging) |
 | `audio=`, `vol=` | speaker present, volume 0–100 |
 | `rot=` | text rotation set with `0x0F` |
 
@@ -195,6 +197,7 @@ Examples: `10 1E` = one 300 ms buzz; `10 0F 0F 0F` = two short buzzes.
 |---|---|---|
 | `1` | 0 off, 1 on, 2 back to the device setting | **motion sensor**. Off saves battery: no position or shake events, and the robot ignores movement. Your choice lasts until you disconnect; then the device's own setting applies again (mode menu > Settings, default on). Switch it on only if your app uses the motion events |
 | `2` | 0 / 1 | **inverse** robot colors (saved), same as `0x0D 16` / `17` |
+| `3` | 0 / 1 | **power saving** (firmware 0.12.0 or newer, saved, default on). Off: the device stays at full speed with the fast BLE interval and the panel always on |
 
 Unknown keys are ignored. Example: `0C 01 00` switches the motion sensor off.
 
@@ -230,7 +233,7 @@ After `0x16` + rate, the **IMU** characteristic sends 13-byte notifications: `ax
 
 ## Good to know
 
-* **Connection:** the device asks for a 7.5–15 ms connection interval. Android accepts this; iOS stays at about 30 ms. When the connection drops, the screen keeps its content and a small blinking red dot appears. After you reconnect, the dot disappears and you can continue.
+* **Connection:** the device asks for a 7.5–15 ms connection interval. Android accepts this; iOS stays at about 30 ms. From firmware 0.12.0 it relaxes to 30–50 ms after 3 seconds without uploads or drawing (a command may then arrive up to ~50 ms later), and asks for the fast interval again as soon as an upload (`0x18`, Transfer) or a drawing (`0x12`, `0x13`) starts. When the connection drops, the screen keeps its content and a small blinking red dot appears. After you reconnect, the dot disappears and you can continue.
 * **Write types:** write with response on Command is the safest; Transfer and live-drawing points go without response. Put all writes through one queue in your app.
 * **Buttons:** short presses always change the volume on the device too, and they are also sent as Event `0x06`.
 * **Screen sizes:** take sizes and coordinates from `res=`, never hard-code 368 × 448. Then your app works on the box and on the watch without changes.
