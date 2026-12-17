@@ -79,7 +79,8 @@ Every time you tap **START ROUTINE**, your current settings are saved automatica
 * every routine with its **#ID**, the date it was last saved and its **SHARED** state,
 * **rename** a routine by typing over its name, **add** an empty one by typing a new name in the last field,
 * **swipe left** on a routine to **share / unshare** it,
-* **swipe right** to **delete** it (there is no confirmation!).
+* **swipe right** to **delete** it (there is no confirmation!),
+* **drag** a routine up or down by its handle to set **your own order** — the Save and Load lists use it too, and there you can hold a routine and drag it as well.
 
 Tap **Save and close** when you are done.
 

@@ -1,9 +1,9 @@
 ---
 title: "What's new"
-date: 2026-11-19 12:00:00
+date: 2026-12-17 14:00:00
 ---
 
-# What's new in MysterSmith v2.4.27
+# What's new in MysterSmith v2.4.51
 
 !!! info "Add-ons and subscriptions on iPhone"
     To follow the App Store / TestFlight rules, the **iOS app doesn't show purchase links** for add-ons and subscriptions. You'll find everything here:
@@ -12,123 +12,97 @@ date: 2026-11-19 12:00:00
 
     Already bought something? Just sign in — everything you own is unlocked automatically, on iPhone too.
 
-The big news of **v2.4.21**: MysterSmith now comes in **two versions** — **Stable** for your shows, and **Experimental** for trying out the new things first. Since **v2.3.94** there is more too: **ReaList** integration, **number variables** for the Text Buffer, a richer **Dictionary** add-on, new ways to **read the Text Buffer** from other apps, and colorful **dice**. And **v2.4.26** and **v2.4.27** bring important **auto-connect fixes** to both versions, and new features to the Experimental one. Here are the highlights. :-)
+**v2.4.51** is a new main version, for **both** the Stable and the Experimental version. Stable users get a lot at once: the **Virtual Dice**, **REPLACE TEXT**, your own fonts everywhere, the new A.I. models and more. And brand new for everybody: smart pens that remember what was written **without the phone**. Here are the highlights. :-)
+
+!!! tip "v2.4.51 is a new installer version"
+    When your app offers v2.4.51, install it from the **[download page](download-the-app.md)**: on Android download the APK of your version (Stable or Experimental), on iPhone / iPad update it in TestFlight.
 
 ---
 
-## v2.4.27: Stable and Experimental
+## Smart pens
 
-* **Saved devices for routine** (Settings → **MY DEVICES**) — now in the Stable version too. See every device your routine remembers: its name, ID and its own **Auto-connect** switch (you can change it right there), and a **Remove from this routine** button for the devices you don't use. The Auto-connect switches belong to the routine: after changing one, **save the routine**.
-* **Auto-connect after loading a routine:** fixed. When devices of the previous routine were still connected, loading a routine could replace its saved devices with those (switched off), so nothing connected automatically. If a routine you saved lately lists devices it doesn't use, remove them and save the routine.
-* **Routines saved with the old auto-connect options** are taken over once, when loaded: *Saved for this routine* → its devices are switched on; *All my devices* → a device saved to your account is connected and switched on when the app finds it; *All nearby devices* → a message asks you to switch on the routine's devices and save the routine.
-* **Swipe input with a remote** in the *swipe* remote mode works on every screen, not only on the SWIPE screen.
+### Nova / Penthal / MasterBen pens: writing without the phone
 
-## v2.4.26: bug fixes (Stable and Experimental)
+Switch on **Load offline drawing on connect** in the pen's settings. The spectator can write while the pen is **not connected** to your phone at all. When the pen connects, the app loads the writing and handles it as if it was finished just now: text recognition, peek devices, Image Buffer, everything.
 
-* **Auto-connect:** a device that the app only **finds nearby** is no longer saved to your routine, and it **never connects by itself**. So loading a routine no longer connects every device around you. *Auto-connect new devices* (in **MY DEVICES**) now means: a device you connect **by hand** for the first time gets its own Auto-connect switch turned on.
-* **Liene color printer on iPhone:** fixed a connection issue.
-* **Lumen PRO verification** through the **Impra** app works again.
+* **Every page is a separate drawing.** The page written last is shown; the action **show next Nova page** switches between them.
+* The writing is **deleted from the pen** after it was loaded, so it doesn't come back the next time.
+* The pen's **battery level** is in its settings now.
 
-## v2.4.24 – v2.4.27: new in the Experimental version
+### Ultra Sharpie Neo
 
-These are in the **Experimental** version now — the Stable version gets them with its next main version:
+* **Battery level** in the pen's settings.
+* **Auto power off:** 30 minutes, 1 hour, 4 hours or never.
+* **Switch off the pen** — no need to take it apart. The new action **turn OFF Ultra Sharpie Neo** does the same from any trigger. The pen switches off within a minute.
 
-* **REPLACE TEXT** (Settings → Transform / Process, [Transformer add-on](../purchase-add-ons/transformer.md)) — your own replace rules: *replace X with Y* rows done in their order, a letter case change (lowercase, UPPERCASE, Title Case) and URL encoding, with `#LB` for a line break and `#SP` for a space. The new action **Replace text (by rule)** changes the last text of the Text Buffer with the rule of the given #ID, and each rule can run its own action after it.
-* **last text to Hydra Pro** — a new action that sends the last text of the Text Buffer to the Hydra Pro app on the same phone (through its Local API).
-* **MysterBox Watch** — the 2.06" watch version of the [MysterBox](../user-guide/mysterbox.md), with silent vibration cues.
-* **Condition: "at least"** — a trigger's buffer condition can be *at least N* items too, not only *exactly N*: tap the value in the action picker's **Condition** rows to switch. On the Settings page it shows as ***(4+)***. See [Triggers and actions](../user-guide/triggers-and-actions.md#condition-run-an-action-only-at-the-right-moment).
-* **SWIPE playing cards** — two new options on the SWIPE SCREEN with the *playing cards* input method: **Suits with 2x swipe** (ON: the suit is two equal swipes, as before; OFF: one swipe is the suit, and the up-down / down-up / left-right / right-left actions are off) and **Finalize King after** (how long to wait after a suit alone before it becomes a King). See [The SWIPE method](../user-guide/swipe.md#playing-cards).
-
-Not sure which version you have, or want to switch? See below. :-)
+More: [Smart pens on the Doodle screen](../user-guide/doodle-screen.md#smart-pens).
 
 ---
 
-## Two versions: Stable and Experimental
+## Impression boards
 
-From v2.4.21 you choose how often your app changes:
-
-| | **Stable** | **Experimental** |
-|---|---|---|
-| For | your shows | trying out the new things |
-| Updates | bug fixes now and then, new features about once a month (with a new main version) | every new feature as soon as it is ready, frequent updates |
-| Note | the recommended one | a brand new feature may still have a bug |
-
-Both versions get their **own updates inside the app**. The new features come to Stable too — tested, together, with the next main version. Not sure which one to choose? Choose **Stable**.
-
-!!! tip "v2.4.21 is a new installer version"
-    When your app offers v2.4.21, install it from the **[download page](download-the-app.md)**: on Android download the APK of your version, on iPhone / iPad open its TestFlight link. On iPhone the TestFlight link you used so far is the **Stable** version, so you land there by default.
-
-**Which version do I have?** You see it at a glance on the app's home screen: the version number is **white** on the Stable version and **light blue** on the Experimental one. In **Settings → APP VERSION** you see its name too, as the **Current release channel**. Tap **Release channel info → Show details** to compare the two versions.
-
-**Switching to the other version:** the app doesn't switch by itself — you install the other version. **Settings → APP VERSION → Release channel info** always shows the steps for your phone:
-
-* **iPhone / iPad:** no need to delete the app, your routines and settings stay — see the step-by-step guide with pictures: **[Switch from Stable to Experimental (iOS)](switch-to-experimental-ios.md)**.
-* **Android:** from Experimental to Stable (with the same main version number) the Stable APK installs right over the app. The other way round: save a backup of your routines, uninstall the app, install the other version and restore your routines. Details: **[Download the app](download-the-app.md#switching-to-the-other-version)**.
+* **Iarvel boards:** smoother lines, and no more missing parts in fast writing (Android).
+* **Every board:** after the *aspect ratio* calibration the drawing is in the middle of the screen. You don't have to calibrate again.
 
 ---
 
-## ReaList (v2.4.11 – v2.4.12)
+## Virtual Dice
 
-MysterSmith now works together with the **ReaList** app (**SETTINGS → APP INTEGRATIONS**):
+A realistic **3D dice table** on your phone: the spectator shakes the phone, the dice tumble across the table — and the result can be really random, the values of your real Bluetooth dice, or the numbers **you** want. See [Virtual Dice](../user-guide/virtual-dice.md).
 
-* **Your ReaList ID** — for the new action **send last NUMBER to ReaList**: it sends the **last number** of the Text Buffer to ReaList in the background (*"forty two"* is sent as `42`).
-* **Your ReaList PIN** — your current pairing PIN from the ReaList app. With it, the new actions **ReaList pairing URL to clipboard** and **ReaList pairing URL to QR code** make the pairing link for the spectator's phone; the QR code is shown on the BLACK screen, ready to be scanned.
-
-More: [WEB-polling and Send to API](../user-guide/web-polling-and-send-to-api.md).
+The **Iarvel Mystery Watch** works as a die now too (dice mode only; setting its time is available in TimeSmith).
 
 ---
 
-## Number variables (v2.4.11)
+## REPLACE TEXT
 
-Next to `#TEXT`, `#TXT1`, `#LAST1`... the Text Buffer has **number variables** now — they skip every text that is not a number:
-
-* `#NUMBER` — the last number in the buffer
-* `#NUM1` .. `#NUM9` — the numbers from the oldest
-* `#LASTNUM1` .. `#LASTNUM9` — the numbers from the newest
-
-A spoken *"forty two"* counts too: `#NUMBER` is `42`. Use them in templates, A.I. prompts, WEB API URLs and everywhere else the variables work. More: [The Text Buffer](../user-guide/text-buffer.md#variables-using-the-buffer-anywhere).
+Your own replace rules in **Settings → Transform / Process** ([Transformer add-on](../purchase-add-ons/transformer.md)): *replace X with Y* rows done in their order, a letter case change and URL encoding. The action **Replace text (by rule)** changes the last text of the Text Buffer, and each rule can run its own action after it.
 
 ---
 
-## Dictionary add-on (v2.3.99)
+## A.I. features
 
-The [Dictionary API](../purchase-add-ons/dictionary-api.md) add-on knows more:
-
-* **inflected forms** of a word (e.g. *aardvarks* is found as *aardvark*)
-* **Dictionary: thesaurus** — a synonym of the word, with its location in the dictionary
-* **Dictionary: get movie/book** — a movie and a book with the word in the title
-* the hidden word, and the new results in the API's text and JSON answers too
+* The old OpenAI models are gone, the new default is **GPT-6 Luna**.
+* OpenAI speech recognition uses the new **gpt-transcribe** model.
+* New setting in **A.I. FEATURES**: the **OpenAI drawing model** (GPT Image 2.6 *Flare* or *Sunburst*).
 
 ---
 
-## Read any Text Buffer item from other apps (v2.3.96)
+## Fonts and image templates
 
-The local **HTTP Socket** server can now give back **any text** of the Text Buffer, not only the last one: the oldest (`/text/get/txt1`), the newest (`/text/get/last1`), the one before it (`/text/get/last2`)... See [HTTP Socket](../api/http-socket.md#read-any-text-from-the-textbuffer).
+* **Your own fonts** (Google Fonts and TTF files) are available in every font list of the app.
+* **[Image templates](../user-guide/image-templates.md):** opacity, and tilt / skew with the 4 corner handles, for text fields and images.
 
 ---
 
-## Dice in color (v2.3.96)
+## Your routines and your account
 
-* **Bluetooth dice:** a new **Show values in color** option.
-* **PeekSmith 3** and **Selfie Screen:** a new **Show dice images** setting — the dice are shown as pictures, not as numbers.
+* **Sort your saved routines** as you like, see [Routines](../user-guide/routines.md#managing-routines).
+* **What do I still need?** (in **SUBSCRIPTION**) lists the add-ons and apps you still need to get all privileges of a subscriber — without a subscription.
+* **Report a bug or issue** from the app, with all the system info included: [Report issues/bugs](../contact/report-issues.md).
 
 ---
 
 ## More
 
-* **WEB-polling:** the same data (e.g. from Elips) is no longer saved again and again.
-* **Inversion Board:** images from the Image Buffer follow the **Doodle orientation** setting.
-* **Auto-connect:** the switch of an Iarvel / Pitata impression board is always saved now.
-* **HID remotes:** fixed a bug in **Swipe** mode.
-* **Notifier:** every device named like *NOTIFI…* is found now.
-* **Text recognition:** the **Recognition method** setting is only shown for the A.I. engines (not for Digital Ink).
+* New actions: **last text to Hydra Pro** and **pause / resume audio playback** (Voice Recorder).
+* **Lumen Prism** can be used without the Pro mode.
+* **MysterBox Watch:** found by its new name too (firmware 0.12.1 and newer), see [MysterBox](../user-guide/mysterbox.md).
+* The app warns you if **Bluetooth** or **Location** (on Android) is turned off.
+* The action **start BLACK screen** is in the **BLACK SCREEN** group of the action list now.
+
+**Fixed:**
+
+* Smart pens and other devices could disconnect and reconnect a few seconds after connecting, if more than one of them was saved.
+* Finger drawing lagged on the Doodle screen while a printer was connected (iOS).
+* The app could crash when closing it (or switching to another app) while voice recognition was on (iOS).
 * plus many smaller fixes across the app.
 
 ---
 
 Enjoy the update — and as always, thank you for using MysterSmith! :-)
 
-The previous release: [What's new in v2.3.94](whats-new-v2-3-94.md).
+The previous release, with the story of the **Stable** and **Experimental** versions: [What's new in v2.4.27](whats-new-v2-4-27.md).
 
 <br>
 

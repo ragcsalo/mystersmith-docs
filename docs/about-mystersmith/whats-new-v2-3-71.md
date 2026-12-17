@@ -6,7 +6,7 @@ date: 2026-10-26 12:00:00
 # What's new in MysterSmith v2.3.71
 
 !!! info "Looking for the latest?"
-    This is the archived **v2.3.71** release page. For the newest features, see [**What's new in v2.4.27**](whats-new.md).
+    This is the archived **v2.3.71** release page. For the newest features, see [**What's new in v2.4.51**](whats-new.md).
 
 !!! info "Add-ons and subscriptions on iPhone"
     To follow the App Store / TestFlight rules, the **iOS app no longer shows purchase links** for add-ons and subscriptions. You'll find everything here:

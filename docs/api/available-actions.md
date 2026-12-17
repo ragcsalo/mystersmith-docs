@@ -248,7 +248,6 @@ An action shows up in the app's action picker only when you can use it: when the
 | clear doodle | `doodle_clear` |  |
 | clear all pages (smart pens) | `clear_all_pages` |  |
 | start Doodle screen | `doodle_start` |  |
-| start BLACK screen | `black_start` |  |
 | start WEB-doodle | `webdoodle_start` | WEB-doodle |
 | save doodle drawing to old API | `save_doodle_to_server` |  |
 | load next saved doodle | `load_nextdoodle` |  |
@@ -266,7 +265,8 @@ An action shows up in the app's action picker only when you can use it: when the
 | last photo to Doodle | `lastphoto_to_doodle` | Image buffer (Image Buffer add-on) |
 | image template to Doodle screen | `image_template_to_doodle` | Image Template Editor (subscription or add-on), asks for a #ID (Image template) — link: `imagetemplatedoodle=N` |
 | show next Ultra Sharpie page | `ultrapen_show_nextpage` | Ultra Sharpie/Pen |
-| show next Penthal page | `penthal_show_nextpage` | Nova/Penthal pen |
+| turn OFF Ultra Sharpie Neo | `ultrapen_turn_off` | Ultra Sharpie/Pen |
+| show next Nova page | `penthal_show_nextpage` | Nova/Penthal pen |
 
 ---
 
@@ -293,6 +293,7 @@ An action shows up in the app's action picker only when you can use it: when the
 
 | Action | Code | Needs / notes |
 |---|---|---|
+| start BLACK screen | `black_start` |  |
 | BLACK screen text size +1 | `black_fontsize_plus` |  |
 | BLACK screen text size -1 | `black_fontsize_minus` |  |
 | BLACK screen opacity +1 | `blackscreen_opacity_plus` |  |
