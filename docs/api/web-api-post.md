@@ -80,7 +80,7 @@ In a POST request the type can also be in the body. If it is in the URL as well,
 
 The WEB API saves the text on the server. There are two ways to get it into the app:
 
-* **During the performance: WEB-polling.** Go to **Settings → Input methods → WEB-POLLING → WEB data sources → Configure**, and switch on **MysterSmith API** (*Custom types*: leave it empty to get every text, or enter the types you need, separated by commas - this filter works in the app versions after v2.4.51). While [WEB-polling](../user-guide/web-polling-and-send-to-api.md#web-polling) is running, every new text arrives in the Text Buffer, and on your PeekSmith.
+* **During the performance: WEB-polling.** Go to **Settings → Input methods → WEB-POLLING → WEB data sources → Configure**, and switch on **MysterSmith API** (*Custom types*: leave it empty to get every text, or enter the types you need, separated by commas - this filter works from app version v2.4.51). While [WEB-polling](../user-guide/web-polling-and-send-to-api.md#web-polling) is running, every new text arrives in the Text Buffer, and on your PeekSmith.
 * **By hand:** **Sync contents from server** in the [Text Buffer settings](../user-guide/text-buffer.md) downloads the saved texts. This replaces the current contents of the buffer in the app.
 
 !!! note "Start WEB-polling first"
