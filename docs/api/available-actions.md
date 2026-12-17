@@ -7,7 +7,7 @@ An action shows up in the app's action picker only when you can use it: when the
 !!! tip "Using the code"
     The **Code** is the action's internal name, for `action=` links: `mystersmith://?action=vibrate_short,pause2,blackscreen_show`. Actions marked *asks for a #ID* need a number, so they **can't go into an `action=` list** (there they run without an ID: "can't find #0"). Use the URL parameter written in their row instead, e.g. `imagetemplatedoodle=9` for *image template to Doodle screen* #9. Example: `mystersmith://?action=poll_once,pause3&imagetemplategenerate=9`.
 
-*533 actions in 51 groups. This list is updated from time to time - the app may already have a few more.*
+*554 actions in 51 groups. This list is updated from time to time - the app may already have a few more.*
 
 ---
 
@@ -18,6 +18,11 @@ An action shows up in the app's action picker only when you can use it: when the
 | vibrate short | `vibrate_short` |  |
 | vibrate long | `vibrate_long` |  |
 | vibrate double | `vibrate_double` |  |
+| Morse vibrations to phone | `morse_vibra_phone` |  |
+| Morse vibrations to PeekSmith | `morse_vibra_peeksmith` | PeekSmith / Bond |
+| Morse vibrations to MATT+ | `morse_vibra_mattplus` | Matt+ |
+| Morse vibrations to MysterBox | `morse_vibra_mysterbox` | MysterBox |
+| stop Morse vibrations | `morse_vibra_stop` |  |
 | minimize app (to background) | `minimize_app` | Android only |
 | EXIT app (disconnect) | `exit_app` |  |
 | EXIT app (instant) | `force_exit_app` |  |
@@ -190,6 +195,7 @@ An action shows up in the app's action picker only when you can use it: when the
 | last text to Bridge | `text_to_bridge` | Send to apps & API, app integrations |
 | last text to Inject | `lastrec_to_inject` | Send to apps & API, app integrations |
 | last text to Motherboard | `text_to_motherboard` | Send to apps & API, app integrations |
+| last text to Hydra Pro | `text_to_hydrapro` | Send to apps & API, app integrations |
 | text to OpenAI drawing | `text_to_openai_drawing` | OpenAI (A.I. Features add-on + your API key) |
 | City to OpenAI color drawing | `city_to_openai_drawing` | OpenAI (A.I. Features add-on + your API key) |
 | City to OpenAI B/W drawing | `city_to_openai_drawing_BW` | OpenAI (A.I. Features add-on + your API key) |
@@ -238,6 +244,12 @@ An action shows up in the app's action picker only when you can use it: when the
 | dice total to Text Buffer | `save_dice_total` |  |
 | dice ascending to Text Buffer | `save_dice_ascending` |  |
 | dice descending to Text Buffer | `save_dice_descending` |  |
+| start Dice screen | `dice_screen_start` |  |
+| start Virtual dice screen | `virtual_dice_start` |  |
+| roll virtual dice (random) | `virtual_dice_roll` |  |
+| roll virtual dice (fake) | `virtual_dice_roll_fake` |  |
+| virtual dice: fake next roll | `virtual_dice_fake_next` |  |
+| save virtual dice to text buffer | `virtual_dice_to_textbuffer` |  |
 
 ---
 
@@ -627,6 +639,12 @@ An action shows up in the app's action picker only when you can use it: when the
 | Mr.Boxy love | `mysterbox_robot_love` |  |
 | Mr.Boxy angry | `mysterbox_robot_angry` |  |
 | Mr.Boxy surprised | `mysterbox_robot_surprised` |  |
+| Mr.Boxy inverse ON | `mysterbox_robot_inverse_on` |  |
+| Mr.Boxy inverse OFF | `mysterbox_robot_inverse_off` |  |
+| vibrate MysterBox short | `mysterbox_vibrate_short` |  |
+| vibrate MysterBox long | `mysterbox_vibrate_long` |  |
+| vibrate MysterBox double | `mysterbox_vibrate_double` |  |
+| vibrate MysterBox N times | `mysterbox_vibrate_count` | asks for a #ID (Number of vibrations) |
 | clear MysterBox (black) | `clear_mysterbox` |  |
 
 ---
@@ -986,8 +1004,10 @@ An action shows up in the app's action picker only when you can use it: when the
 | text from template | `generate_template` | Templates (Transformer add-on), asks for a #ID (Template) — link: `template=N` |
 | convert index to value (from list) | `convert_index_to_value` | Indexed lists (Transformer add-on), asks for a #ID (Indexed list) — link: `indextovalue=N` |
 | convert value to index (from list) | `convert_value_to_index` | Indexed lists (Transformer add-on), asks for a #ID (Indexed list) — link: `valuetoindex=N` |
+| Replace text (by rule) | `replace_text_by_rule` | Replace text (Transformer add-on), asks for a #ID (Replace rule) |
 | execute A.I. text prompt | `execute_ai_prompt` | A.I. Prompts (Transformer + A.I. Features add-on), asks for a #ID (A.I. text prompt) — link: `aiprompt=N` |
 | execute A.I. image prompt | `execute_ai_image_prompt` | A.I. Prompts (Transformer + A.I. Features add-on), asks for a #ID (A.I. image prompt) — link: `aiimageprompt=N` |
 | play audio recording | `play_audio_rec` | Voice Recorder add-on, asks for a #ID (Audio recording) — link: `recording=N` |
+| pause / resume audio playback | `pause_audio_rec` | Voice Recorder add-on |
 | stop audio playback | `stop_audio_rec` | Voice Recorder add-on |
 | load routine (settings) | `load_routine` | asks for a #ID (Routine) — link: `routine=N` |
