@@ -93,4 +93,6 @@ Every text is also saved to your account on the server (the newest 9 are kept), 
 * Your personal URL is in **ACCOUNT SETTINGS → Show details → MysterSmith API URL**: `https://bsmagic.app/api/get/YOUR-API-KEY` returns the last text (field name: `text`).
 * `get-TYPE/YOUR-API-KEY` returns the last text of one type.
 
+Other apps can also send texts to it: [WEB API - sending data](../api/web-api-post.md).
+
 More: [WEB API - reading data](../api/web-api-get.md) and [HTTP Socket](../api/http-socket.md).

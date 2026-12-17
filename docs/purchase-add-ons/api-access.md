@@ -17,7 +17,7 @@ With the API Access add-on activated, **other apps can talk to MysterSmith**: re
 
 ### The add-on currently covers:
 
-* the **MysterSmith API**: your **MysterSmith API key** and **MysterSmith API URL**, so other apps can read (and write) your Text Buffer — see [WEB API - reading data](../api/web-api-get.md)
+* the **MysterSmith API**: your **MysterSmith API key** and **MysterSmith API URL**, so other apps can read (and write) your Text Buffer — see [WEB API - reading data](../api/web-api-get.md) and [WEB API - sending data](../api/web-api-post.md)
 * the **MysterSmith API** data source in WEB-polling (texts sent to your own account)
 * **Sync contents from server** in the Text Buffer settings
 * the **HTTP Socket** server (`localhost:62369`) — without the add-on, the server doesn't start — see [HTTP Socket](../api/http-socket.md)
@@ -41,7 +41,7 @@ You find these settings in **Settings → MYSTERSMITH API**.
 
  
 
-**How to use it:** see [HTTP Socket](../api/http-socket.md), [Custom URL scheme](../api/custom-url-scheme.md) and [WEB API - reading data](../api/web-api-get.md).
+**How to use it:** see [HTTP Socket](../api/http-socket.md), [Custom URL scheme](../api/custom-url-scheme.md), [WEB API - reading data](../api/web-api-get.md) and [WEB API - sending data](../api/web-api-post.md).
 
 ---
 
