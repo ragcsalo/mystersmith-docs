@@ -80,7 +80,7 @@ In a POST request the type can also be in the body. If it is in the URL as well,
 
 The WEB API saves the text on the server. There are two ways to get it into the app:
 
-* **During the performance: WEB-polling.** Go to **Settings → Input methods → WEB-POLLING → WEB data sources → Configure**, and switch on **MysterSmith API** (leave *Custom types* empty). While [WEB-polling](../user-guide/web-polling-and-send-to-api.md#web-polling) is running, every new text arrives in the Text Buffer, and on your PeekSmith.
+* **During the performance: WEB-polling.** Go to **Settings → Input methods → WEB-POLLING → WEB data sources → Configure**, and switch on **MysterSmith API** (*Custom types*: leave it empty to get every text, or enter the types you need, separated by commas - this filter works in the app versions after v2.4.51). While [WEB-polling](../user-guide/web-polling-and-send-to-api.md#web-polling) is running, every new text arrives in the Text Buffer, and on your PeekSmith.
 * **By hand:** **Sync contents from server** in the [Text Buffer settings](../user-guide/text-buffer.md) downloads the saved texts. This replaces the current contents of the buffer in the app.
 
 !!! note "Start WEB-polling first"
@@ -122,7 +122,7 @@ curl -X POST "https://bsmagic.app/api/push/ABC123DE" \
 | Response | Meaning |
 |---|---|
 | `{"saved":1, ...}` | The text was saved. |
-| `{"saved":0,"type":"error","message":"text is empty"}` | There was no text in the request: check that the field is called `value`, and that the JSON is valid. A single `0` also counts as empty. |
+| `{"saved":0,"type":"error","message":"text is empty"}` | There was no text in the request: check that the field is called `value`, and that the JSON is valid. |
 | `[]` | Nothing was saved: the API key is wrong, or the account doesn't have the API Access add-on. |
 | 404 error page | Wrong address, or the text in the short URL contains an encoded slash (`%2F`). |
 
