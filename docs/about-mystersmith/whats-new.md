@@ -19,6 +19,18 @@ date: 2026-12-17 14:00:00
 
 ---
 
+## Helpdesk Center: report a bug right from the app
+
+Something doesn't work as expected? Open **User Guide → Report a Bug or Issue** (or **Settings → APP VERSION → Report a bug or issue**), describe the problem in a few words and tap **Send report**. The app adds the technical details for you (app version, phone model, the types of the connected devices...), so we can find the problem much faster.
+
+* It works for **every user**, with or without a subscription — you only need to be **signed in**.
+* Your report goes straight to our **Helpdesk Center** with a ticket number. **Only our team sees it**, it is not public.
+* Our **Ambassadors** answer it in **User Guide → My Reported Issues**, where you can reply too. A **red badge** shows when a new answer arrives.
+
+More: [Report issues/bugs](../contact/report-issues.md).
+
+---
+
 ## Smart pens
 
 ### Nova / Penthal / MasterBen pens: writing without the phone
@@ -79,7 +91,6 @@ Your own replace rules in **Settings → Transform / Process** ([Transformer add
 
 * **Sort your saved routines** as you like, see [Routines](../user-guide/routines.md#managing-routines).
 * **What do I still need?** (in **SUBSCRIPTION**) lists the add-ons and apps you still need to get all privileges of a subscriber — without a subscription.
-* **Report a bug or issue** from the app, with all the system info included: [Report issues/bugs](../contact/report-issues.md).
 
 ---
 
