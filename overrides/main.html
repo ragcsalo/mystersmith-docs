@@ -6,6 +6,8 @@
 {% block extrahead %}
   {% set og_title = "MysterSmith" if page.is_homepage else (page.title | striptags) ~ " - MysterSmith" %}
   {% set og_desc = page.meta.description if (page.meta and page.meta.description) else config.site_description %}
+  {# "noindex: true" in the front matter: hidden from the search engines (sitemap.xml leaves it out too) #}
+  {% if page.meta and page.meta.noindex %}<meta name="robots" content="noindex">{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MysterSmith">
   <meta property="og:title" content="{{ og_title }}">

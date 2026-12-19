@@ -1,6 +1,7 @@
 ---
 title: "Augmented Reality"
 date: 2026-12-19 18:00:00
+noindex: true
 ---
 
 # Augmented Reality
