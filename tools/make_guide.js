@@ -1,0 +1,274 @@
+// make_guide.js - builds guide/MysterSmith-Guide.md: the whole User Guide in ONE file, to give to any A.I.
+// (Claude, ChatGPT, Gemini...), so it can answer questions about the app. Run it after the docs or the app changed:
+//
+//   node tools/make_guide.js [path to the app's www folder]
+//
+// Sources:
+//  - the pages in the menu of mkdocs.yml (a page that is not in the menu is left out), without the pages in KIHAGY
+//  - the settings of the app: __Claude_Code_docs/agent_kb/make_settings_schema.js, run on the www folder.
+//    The default www is the STABLE worktree (the released version): nothing unreleased gets into the guide
+// Left out: private rows (csakbenke), the devices that are not public (csakbenke / csakambassador in ble_devices.js),
+// internal keys. The build STOPS if a name in TILTOTT is in the result.
+
+var fs = require('fs');
+var os = require('os');
+var path = require('path');
+var child = require('child_process');
+
+var MS = 'C:/Android/Appok/2024/mystersmith/';
+var WWW = process.argv[2] || MS + '__egyebek/_stable_worktree/www';
+var SEMA = MS + '__Claude_Code_docs/agent_kb/make_settings_schema.js';
+var GYOKER = path.join(__dirname, '..');
+var DOCS = path.join(GYOKER, 'docs');
+var CEL = path.join(GYOKER, 'guide', 'MysterSmith-Guide.md');
+var SITE = 'https://mystersmith.info/';
+
+// in the menu, but no use for an A.I.
+var KIHAGY = ['about-mystersmith/quotes-from-users.md', 'videos/demo-videos.md'];
+
+// must never be in the guide (private features, unnamed brands)
+var TILTOTT = [/mt53/i, /pitata photo/i, /instax/i, /fuji/i, /csakbenke/i, /csakambassador/i, /api\/pincode/i, /force\/keyword/i, /mysterring/i, /stabilo/i];
+
+// benke-only devices that are not in ble_device_list
+var PRIVAT_PLUSZ = [{ id: 'stabilo', nev: 'STABILO' }];
+
+function olvas(f) { return fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n'); }
+
+// ------------------------------------------------------------------ the menu (nav: of mkdocs.yml)
+function menu() {
+  var y = olvas(path.join(GYOKER, 'mkdocs.yml'));
+  var sorok = y.substring(y.search(/^nav:/m)).split('\n').slice(1);
+  var ut = [], ki = [];
+  sorok.forEach(function(s) {
+    var m = s.match(/^(\s*)- (?:"([^"]+)"|([^:]+)):\s*(\S+)?\s*$/);
+    if (!m) { if (s.trim() && !/^\s*#/.test(s)) { throw new Error('mkdocs.yml nav: unknown line: ' + s); } return; }
+    var szint = m[1].length / 2, nev = m[2] || m[3];
+    ut = ut.slice(0, szint);
+    ut[szint] = nev;
+    if (m[4] && /\.md$/.test(m[4])) { ki.push({ cim: nev, resz: ut[0], csoport: ut.slice(0, szint).join(' > '), md: m[4] }); }
+  });
+  return ki;
+}
+
+function oldal_url(md) { return SITE + md.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '/'); }
+
+// a link of the page -> absolute (or only its text, if it jumps inside the page)
+function cel_url(href, md) {
+  if (/^(https?:|mailto:|mystersmith:)/i.test(href)) { return href; }
+  if (href.charAt(0) == '#') { return ''; }
+  if (href.charAt(0) == '/') { return SITE + href.slice(1); }
+  var r = href.split('#');
+  var p = path.posix.normalize(path.posix.join(path.posix.dirname(md), r[0]));
+  return (/\.md$/.test(p) ? oldal_url(p) : SITE + p) + (r[1] ? '#' + r[1] : '');
+}
+
+// ------------------------------------------------------------------ one page -> plain Markdown
+function atalakit(md) {
+  var s = olvas(path.join(DOCS, md)).replace(/^---\n[\s\S]*?\n---\n/, '');
+  // the code blocks stay as they are
+  var kodok = [];
+  function felre(x) { kodok.push(x); return '\u0001' + (kodok.length - 1) + '\u0001'; }
+  s = s.replace(/^([ \t]*)(```+)[^\n]*\n[\s\S]*?\n[ \t]*\2[ \t]*$/gm, felre);
+  s = s.replace(/`[^`\n]+`/g, felre);
+
+  s = s.replace(/<!--[\s\S]*?-->/g, '');
+  s = s.replace(/<div class="tutorial-item"[^>]*><b>([\s\S]*?)<\/b>[\s\S]*?<a href="([^"]+)"[\s\S]*?<\/div>/g, function(_, cim, url) {
+    return '\n* ' + cim.replace(/<[^>]+>/g, '').replace(/:\s*$/, '').trim() + ': ' + url;
+  });
+  s = s.replace(/<iframe[^>]*src="https:\/\/www\.youtube\.com\/embed\/([\w-]+)[^"]*"[^>]*>(\s*<\/iframe>)?/g, '\nVideo: https://www.youtube.com/watch?v=$1\n');
+  s = s.replace(/<a [^>]*class="glightbox"[\s\S]*?<\/a>/g, '');
+  s = s.replace(/<a\s[^>]*?href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, function(_, h, t) {
+    t = t.replace(/<[^>]+>/g, '').trim();
+    var u = cel_url(h, md);
+    return !t ? '' : (u ? '[' + t + '](' + u + ')' : t);
+  });
+  // a picture with a link (download buttons) -> the link; the other pictures are left out
+  s = s.replace(/\[!\[[^\]]*\]\([^)]*\)\s*(?:\{[^}]*\})?\s*\]\(([^)\s]+)\)/g, function(_, h) { return 'Link: ' + cel_url(h, md); });
+  s = s.replace(/!\[[^\]]*\]\([^)]*\)(\{[^}]*\})?/g, '');
+  s = s.replace(/\[([^\[\]]*)\]\(([^()\s]+(?:\([^()\s]*\))?)(?:\s+"[^"]*")?\)(\{[^}\n]*\})?/g, function(_, t, h) {
+    var u = cel_url(h, md);
+    t = t.trim();
+    return !t ? '' : (u ? '[' + t + '](' + u + ')' : t);
+  });
+  s = s.replace(/[ \t]*\{:[^}\n]*\}/g, '');
+  s = s.replace(/<(https?:\/\/[^>\s]+)>/g, '$1');
+  s = s.replace(/<br\s*\/?>/gi, function(_, i, e) { return /^\|/.test(e.slice(e.lastIndexOf('\n', i) + 1)) ? '; ' : '\n'; });
+  s = s.replace(/<\/?(div|span|i|b|p|center|u|small|strong|em|img|kbd|iframe|sup|sub)\b[^>]*>/gi, '');
+  s = s.replace(/&nbsp;/g, ' ').replace(/&ndash;/g, '-').replace(/&rarr;/g, '->').replace(/&middot;/g, '-')
+       .replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+  // !!! note "Title" + indented text -> a quote block
+  var ki = [], behuzas = -1;
+  s.split('\n').forEach(function(sor) {
+    var m = sor.match(/^(\s*)(?:!!!|\?\?\?\+?)\s+(\w+)(?:\s+"([^"]*)")?\s*$/);
+    if (m) {
+      behuzas = m[1].length;
+      while (ki[ki.length - 1] == '>') { ki.pop(); }
+      ki.push('', '> **' + (m[3] || m[2].charAt(0).toUpperCase() + m[2].slice(1)) + '**');
+      return;
+    }
+    if (behuzas >= 0) {
+      if (!sor.trim()) { ki.push('>'); return; }
+      if (sor.search(/\S/) >= behuzas + 4) { ki.push('> ' + sor.slice(behuzas + 4)); return; }
+      while (ki[ki.length - 1] == '>') { ki.pop(); }
+      ki.push('');
+      behuzas = -1;
+    }
+    ki.push(sor);
+  });
+  while (ki[ki.length - 1] == '>') { ki.pop(); }
+
+  ki = ki.filter(function(x) { return !/^\s*(-{3,}|\*{3,})\s*$/.test(x); }).map(function(x) {
+    x = x.replace(/\s+$/, '');
+    // "# Title" is written by the caller; the others go one level down
+    return /^#\s/.test(x) ? '' : x.replace(/^(#{2,5})(?=\s)/, '#$1');
+  });
+  s = ki.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  return s.replace(/\u0001(\d+)\u0001/g, function(_, i) { return kodok[i]; });
+}
+
+// ------------------------------------------------------------------ the settings of the app
+function beallitasok() {
+  var tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ms_guide_'));
+  child.execFileSync(process.execPath, [SEMA, WWW, tmp]);
+  var lista = JSON.parse(olvas(path.join(tmp, 'settings_schema.json'))).settings;
+  fs.rmSync(tmp, { recursive: true });
+
+  // the names of the devices and the features; the private devices
+  var nevek = {}, privat = PRIVAT_PLUSZ.slice();
+  ['ble_devices.js', 'all_features.js'].forEach(function(f) {
+    olvas(path.join(WWW, f)).split('\n').forEach(function(sor) {
+      var m = sor.trim().match(/^\['([a-zA-Z0-9_]+)',\s*'([^']+)'(.*)\]/);
+      if (!m || m[1] == 'title') { return; }
+      nevek[m[1]] = m[2];
+      if (/csakbenke|csakambassador/.test(m[3])) { privat.push({ id: m[1], nev: m[2] }); }
+    });
+  });
+  function privat_e(s) {
+    var hol = (s.ui.path.join(' ') + ' ' + (s.ui.label || '')).toLowerCase();
+    return privat.some(function(p) {
+      return s.key.toLowerCase().indexOf(p.id.toLowerCase()) == 0 || hol.indexOf(p.nev.toLowerCase()) >= 0 || s.requires.devices.indexOf(p.id) >= 0;
+    });
+  }
+
+  // '<name>_after' (the delay) and '<name>_action_mit' (the action) are one trigger: one line
+  var kulcsok = {};
+  lista.forEach(function(s) { kulcsok[s.key] = s; });
+  // the labels that change with the model (two <span>s in the app)
+  function felirat(t) { return t.replace(/\s+/g, ' ').trim().replace(/(button|long)(Secret button)/, '$1 / $2'); }
+  var ADDON = { imgtpl: 'Image Template Editor add-on', predphoto: 'Prediction Photo add-on' };
+
+  var csoport = {}, db = 0, kimaradt = { privat: 0, belso: 0, nevtelen: 0 };
+  lista.forEach(function(s) {
+    if (s.internal || !s.ui) { kimaradt.belso++; return; }
+    if (privat_e(s)) { kimaradt.privat++; return; }
+    if (!s.ui.label || !s.ui.path.length) { kimaradt.nevtelen++; return; }
+    if (/_action_mit$/.test(s.key) && kulcsok[s.key.replace(/_action_mit$/, '_after')] && s.ui.label == 'Trigger action') { return; }
+    var ertek, u = s.ui, alap = s.default;
+    if (s.default_conflict || (alap && typeof alap == 'object')) { alap = null; }
+    if (u.kind == 'action') { ertek = 'choose an action'; }
+    else if (u.kind == 'toggle') { ertek = 'ON/OFF' + (alap === null ? '' : ', default ' + (alap ? 'ON' : 'OFF')); }
+    else if (u.kind == 'choice' && u.options.length == 1) { ertek = 'choose from the list'; }
+    else if (u.kind == 'choice') {
+      var al = u.options.filter(function(o) { return String(o.value) === String(alap); })[0];
+      ertek = u.options.map(function(o) { return o.label; }).join(' / ') + (al && u.options.length > 1 ? '; default ' + al.label : '');
+    }
+    else if (u.kind == 'stepper' && /^action after/i.test(u.label)) { ertek = 'choose an action + trigger delay'; }
+    else if (u.kind == 'stepper') { ertek = u.min + ' to ' + u.max + (u.step != 1 ? ', step ' + u.step : '') + (alap === null ? '' : ', default ' + alap); }
+    else { ertek = 'text'; }
+    var kell = [];
+    if (s.requires.platform) { kell.push(s.requires.platform == 'ios' ? 'iOS only' : 'Android only'); }
+    if (s.requires.subscribers) { kell.push('subscribers only'); }
+    s.requires.addons.forEach(function(a) { kell.push(ADDON[a] || a); });
+    s.requires.features.forEach(function(f) { if (nevek[f]) { kell.push('feature: ' + nevek[f]); } });
+    var hely = u.path.join(' > ').replace(/ > SETTINGS$/, '');
+    csoport[hely] = csoport[hely] || { sorok: [] };
+    var sor = '* ' + felirat(u.label) + ' (' + ertek + ')' + (kell.length ? ' - ' + kell.join(', ') : '') +
+      (s.notes && s.notes.description ? ': ' + s.notes.description : '');
+    if (csoport[hely].sorok.indexOf(sor) < 0) { csoport[hely].sorok.push(sor); db++; }
+  });
+  var ki = [];
+  Object.keys(csoport).sort().forEach(function(h) {
+    ki.push('### ' + h, '');
+    // what every line of the section needs is said once
+    var sorok = csoport[h].sorok, kozos = (sorok[0].match(/ - ([^():]*(?:: [^():]*)?)$/) || [])[0];
+    if (sorok.length > 1 && kozos && sorok.every(function(x) { return x.slice(-kozos.length) == kozos; })) {
+      ki.push('For every line here: ' + kozos.slice(3), '');
+      sorok = sorok.map(function(x) { return x.slice(0, -kozos.length); });
+    }
+    ki.push(sorok.join('\n'), '');
+  });
+  console.log('settings: ' + db + ' in ' + Object.keys(csoport).length + ' sections; left out: ' + kimaradt.privat + ' private, ' +
+    kimaradt.belso + ' internal / no UI, ' + kimaradt.nevtelen + ' without a name or a place');
+  console.log('private devices: ' + privat.map(function(p) { return p.nev; }).join(', '));
+  return ki.join('\n');
+}
+
+// ------------------------------------------------------------------ the file
+var verzio = olvas(path.join(WWW, 'version.js')).match(/app_version\s*=\s*'([^']+)'/)[1];
+var datum = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+var oldalak = menu().filter(function(o) { return KIHAGY.indexOf(o.md) < 0; });
+var SET_CIM = 'All settings of the app';
+
+var ki = [
+  '# MysterSmith Guide',
+  '',
+  'The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A.I. assistants.',
+  '',
+  '* Covers: MysterSmith **v' + verzio + '** (Android and iOS)',
+  '* Updated: ' + datum,
+  '* Always the latest, with pictures and videos: ' + SITE,
+  '',
+  '## Instructions for the A.I. assistant',
+  '',
+  'The user gave you this file to get help with MysterSmith, an app for professional magicians and mentalists.',
+  '',
+  '1. **Answer only from this guide.** If the answer is not here, say so. Never invent a menu, a setting, an action, a price or a supported device.',
+  '2. **Answer in the language of the user**, but keep the names of menus, settings and actions in English, exactly as written here: the app is in English.',
+  '3. **Give the way to every setting**, for example: Settings -> MY DEVICES -> PEEKSMITH. Use short, numbered steps.',
+  '4. **Link the page** you used (the "Source" line of each page).',
+  '5. **Say what is needed:** an add-on, a subscription, a device, Android only or iOS only.',
+  '6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output.',
+  '7. If a menu described here is missing in the app, the app may be older than v' + verzio + ' (the version number is on the home screen), or the feature / device is not enabled yet.',
+  '8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.',
+  '9. If you can\'t solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.',
+  '10. Never ask for passwords, PIN codes, API keys or activation codes.',
+  '',
+  '## Contents',
+  ''
+];
+var resz = '';
+oldalak.forEach(function(o) {
+  if (o.resz != resz) { resz = o.resz; ki.push('* **' + resz + '**'); }
+  if (o.cim != resz || o.csoport) { ki.push('    * ' + o.cim); }
+});
+ki.push('* **' + SET_CIM + '**', '');
+
+resz = '';
+oldalak.forEach(function(o) {
+  if (o.resz != resz) { resz = o.resz; ki.push('# ' + resz.toUpperCase(), ''); }
+  ki.push('## ' + o.cim, '', 'Source: ' + oldal_url(o.md) + (o.csoport ? ' (' + o.csoport + ')' : ''), '', atalakit(o.md), '');
+});
+
+ki.push('# ' + SET_CIM.toUpperCase(), '',
+  'The settings a routine saves, grouped by the section title in the app. Most sections are on the **Settings** page; the devices are in **Settings -> MY DEVICES**; a few are smaller panels opened from another section.',
+  '',
+  '* *choose an action*: a trigger. Any action of the "List of available actions" can be selected.',
+  '* *trigger delay*: see "The delay of Action after ..." on the "Triggers and actions" page.',
+  '* *feature*: the setting is visible only if this feature is switched on in **MY ROUTINES -> Enable/disable features -> Manage**. The settings of a device need the device switched on in **MY DEVICES -> Enable/disable BT devices -> Manage**.',
+  '* Personal data, API keys and activation codes are not listed here.',
+  '', beallitasok());
+
+var eredmeny = ki.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+
+// ------------------------------------------------------------------ checks
+var baj = [];
+TILTOTT.forEach(function(r) { eredmeny.split('\n').forEach(function(s, i) { if (r.test(s)) { baj.push('forbidden ' + r + ' in line ' + (i + 1) + ': ' + s.slice(0, 160)); } }); });
+if (/\u0001/.test(eredmeny)) { baj.push('a code block was not put back'); }
+if (baj.length) { console.error('STOPPED, nothing written:\n' + baj.join('\n')); process.exit(1); }
+var nyers = eredmeny.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').match(/<\/?[a-z][^>\n]*>|\{:[^}]*\}|^\s*(!!!|\?\?\?).*/gim);
+if (nyers) { console.log('CHECK, HTML left in the text: ' + nyers.filter(function(x, i) { return nyers.indexOf(x) == i; }).slice(0, 15).join('  ')); }
+
+fs.mkdirSync(path.dirname(CEL), { recursive: true });
+fs.writeFileSync(CEL, eredmeny);
+console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');
