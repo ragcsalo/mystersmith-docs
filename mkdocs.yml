@@ -47,6 +47,11 @@ plugins:
     loop: true
     effect: zoom
     manual: true
+# downloads, not pages: copied into the site as they are by the hook
+exclude_docs: |
+  /assets/documentation/
+hooks:
+- tools/mkdocs_hooks.py
 validation:
   nav:
     omitted_files: ignore
@@ -136,3 +141,4 @@ nav:
 - Contact:
   - Contact: contact/contact.md
   - Report issues/bugs: contact/report-issues.md
+  - Train your A.I. agent to help you: contact/train-your-ai-agent.md

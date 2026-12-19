@@ -24,7 +24,8 @@ var CEL_MAPPA = MS + '__egyebek/Guide for A.I. agents';
 var SITE = 'https://mystersmith.info/';
 
 // in the menu, but no use for an A.I.
-var KIHAGY = ['about-mystersmith/quotes-from-users.md', 'videos/demo-videos.md'];
+var AI_OLDAL = 'contact/train-your-ai-agent.md';   // the page with the download button
+var KIHAGY = ['about-mystersmith/quotes-from-users.md', 'videos/demo-videos.md', AI_OLDAL];
 
 // must never be in the guide (private features, unnamed brands)
 var TILTOTT = [/mt53/i, /pitata photo/i, /instax/i, /fuji/i, /csakbenke/i, /csakambassador/i, /api\/pincode/i, /force\/keyword/i, /mysterring/i, /stabilo/i];
@@ -303,4 +304,15 @@ if (nyers) { console.log('CHECK, HTML left in the text: ' + nyers.filter(functio
 var CEL = path.join(CEL_MAPPA, 'MysterSmith-Guide_v' + verzio + '.md');   // the same version is overwritten
 fs.mkdirSync(CEL_MAPPA, { recursive: true });
 fs.writeFileSync(CEL, eredmeny);
+
+// the website: the download (only the newest version) and the version / date on its page
+var LETOLTES = path.join(DOCS, 'assets', 'documentation'), nev = path.basename(CEL);
+fs.mkdirSync(LETOLTES, { recursive: true });
+fs.readdirSync(LETOLTES).forEach(function(f) { if (/^MysterSmith-Guide_v.*\.md$/.test(f) && f != nev) { fs.unlinkSync(path.join(LETOLTES, f)); } });
+fs.writeFileSync(path.join(LETOLTES, nev), eredmeny);
+var oldal = fs.readFileSync(path.join(DOCS, AI_OLDAL), 'utf8');
+var uj = oldal.replace(/MysterSmith-Guide_v[\d.]+\.md/g, nev)
+  .replace(/(This guide covers MysterSmith )\*\*v[\d.]+\*\*, updated [^.\n]+\./, '$1**v' + verzio + '**, updated ' + datum + '.');
+if (uj.indexOf(nev) < 0 || uj.indexOf('updated ' + datum + '.') < 0) { console.log('CHECK, the link / the date was not found on ' + AI_OLDAL); }
+if (uj != oldal) { fs.writeFileSync(path.join(DOCS, AI_OLDAL), uj); }
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');
