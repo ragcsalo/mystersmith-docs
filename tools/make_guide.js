@@ -1,4 +1,4 @@
-// make_guide.js - builds guide/MysterSmith-Guide.md: the whole User Guide in ONE file, to give to any A.I.
+// make_guide.js - builds MysterSmith-Guide_v<version>.md into __egyebek/Guide for A.I. agents/ (CEL_MAPPA): the whole User Guide in ONE file, to give to any A.I.
 // (Claude, ChatGPT, Gemini...), so it can answer questions about the app. Run it after the docs or the app changed:
 //
 //   node tools/make_guide.js [path to the app's www folder]
@@ -20,7 +20,7 @@ var WWW = process.argv[2] || MS + '__egyebek/_stable_worktree/www';
 var SEMA = MS + '__Claude_Code_docs/agent_kb/make_settings_schema.js';
 var GYOKER = path.join(__dirname, '..');
 var DOCS = path.join(GYOKER, 'docs');
-var CEL = path.join(GYOKER, 'guide', 'MysterSmith-Guide.md');
+var CEL_MAPPA = MS + '__egyebek/Guide for A.I. agents';
 var SITE = 'https://mystersmith.info/';
 
 // in the menu, but no use for an A.I.
@@ -204,6 +204,36 @@ function beallitasok() {
   return ki.join('\n');
 }
 
+// ------------------------------------------------------------------ the built-in fonts (the Font family list) and the default handwriting font of every display / printer
+var FONT_HELY = { printer: 'printers', doodlscr: 'Doodle screen', pitataKey: 'Pitata Keychain', vhs_tape: 'The Missing Tape' };
+function betutipusok() {
+  var nevek = {}, db = {}, hol = {};
+  olvas(path.join(WWW, 'index.html')).replace(/<div id="text_setting_fontfamily_([^"]+)"[^>]*text_setting_fontfamily_select[^>]*>([\s\S]*?)<\/div>/g, function(_, id, nev) {
+    nev = nev.replace(/<[^>]+>/g, '').trim();
+    var fajta = id.match(/^(playingcard|signature|bold|handwriting)(_|$)/i);
+    if (fajta) { db[fajta[1].toLowerCase()] = (db[fajta[1].toLowerCase()] || 0) + 1; }
+    else { nevek[id] = id == 'hebrew' ? 'a Hebrew handwriting font' : nev; }
+  });
+  if (!nevek.benke_sharpie) { throw new Error('the font list was not found in index.html'); }
+  var eszkozok = {};
+  olvas(path.join(WWW, 'ble_devices.js')).split('\n').forEach(function(sor) {
+    var m = sor.trim().match(/^\['([a-zA-Z0-9_]+)',\s*'([^']+)'/);
+    if (m) { eszkozok[m[1].toLowerCase()] = m[2]; }
+  });
+  olvas(path.join(WWW, 'settings-text.js')).replace(/^\s*\['(\w+)_handwriting','(\w+)'/gm, function(_, e, f) {
+    var nev = FONT_HELY[e] || eszkozok[e.toLowerCase()];
+    if (nevek[f] && nev) { (hol[f] = hol[f] || []).push(nev); }
+    else if (nevek[f]) { console.log('CHECK, no name for the text settings of ' + e); }
+  });
+  return ['### Fonts (the "Font family" list of CUSTOMIZE PRINTING / CUSTOMIZE DISPLAY)', '',
+    '* Built-in fonts with a name: ' + Object.keys(nevek).map(function(f) { return nevek[f]; }).join(', ') + '.',
+    '* Built-in fonts without a name (the list shows a sample): ' + db.handwriting + ' handwriting, ' + db.signature + ' signature, ' + db.playingcard + ' playing card and ' + db.bold + ' bold fonts.',
+    '* The user\'s own Google Fonts and TTF files are at the end of the same list.'
+  ].concat(Object.keys(hol).map(function(f) {
+    return '* **' + nevek[f] + '** is the default font of *Handwriting / text* for: ' + hol[f].join(', ') + '. Nothing to set there to get this font.';
+  })).concat(['']).join('\n');
+}
+
 // ------------------------------------------------------------------ the file
 var verzio = olvas(path.join(WWW, 'version.js')).match(/app_version\s*=\s*'([^']+)'/)[1];
 var datum = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -228,7 +258,8 @@ var ki = [
   '3. **Give the way to every setting**, for example: Settings -> MY DEVICES -> PEEKSMITH. Use short, numbered steps.',
   '4. **Link the page** you used (the "Source" line of each page).',
   '5. **Say what is needed:** an add-on, a subscription, a device, Android only or iOS only.',
-  '6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output.',
+  '6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output. Order of a setup from zero: account, devices, input settings, the trigger and its action, the look (CUSTOMIZE ...), a test, SAVE AS NEW, START ROUTINE. Mention the special needs of the devices too (e.g. a smart pen writes only on its own paper).',
+  '   Don\'t tell the user to change a setting whose default is already right: say that it is the default.',
   '7. If a menu described here is missing in the app, the app may be older than v' + verzio + ' (the version number is on the home screen), or the feature / device is not enabled yet.',
   '8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.',
   '9. If you can\'t solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.',
@@ -257,7 +288,7 @@ ki.push('# ' + SET_CIM.toUpperCase(), '',
   '* *trigger delay*: see "The delay of Action after ..." on the "Triggers and actions" page.',
   '* *feature*: the setting is visible only if this feature is switched on in **MY ROUTINES -> Enable/disable features -> Manage**. The settings of a device need the device switched on in **MY DEVICES -> Enable/disable BT devices -> Manage**.',
   '* Personal data, API keys and activation codes are not listed here.',
-  '', beallitasok());
+  '', betutipusok(), beallitasok());
 
 var eredmeny = ki.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 
@@ -269,6 +300,7 @@ if (baj.length) { console.error('STOPPED, nothing written:\n' + baj.join('\n'));
 var nyers = eredmeny.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').match(/<\/?[a-z][^>\n]*>|\{:[^}]*\}|^\s*(!!!|\?\?\?).*/gim);
 if (nyers) { console.log('CHECK, HTML left in the text: ' + nyers.filter(function(x, i) { return nyers.indexOf(x) == i; }).slice(0, 15).join('  ')); }
 
-fs.mkdirSync(path.dirname(CEL), { recursive: true });
+var CEL = path.join(CEL_MAPPA, 'MysterSmith-Guide_v' + verzio + '.md');   // the same version is overwritten
+fs.mkdirSync(CEL_MAPPA, { recursive: true });
 fs.writeFileSync(CEL, eredmeny);
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');

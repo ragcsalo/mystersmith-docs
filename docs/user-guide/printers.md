@@ -54,6 +54,8 @@ Tap **Settings** next to the connected printer. (Tap the printer's name at the t
 
 **CUSTOMIZE PRINTING** — the look of each print type: *Handwriting / text*, *Signature*, *Doodle (drawings)*, *Playing cards*, *Magic square*, *Clock (time)*, *Dice*. Each has a **live preview**, and the settings for the **font** (family, size, line height, thickness), the **position** (print area height, orientation, alignment, padding, rotation) and a **background image**.
 
+The default font of *Handwriting / text* is **Benke sharpie**, so you don't have to change anything for a marker-like handwriting. **Benke pen**, 6 more handwriting fonts, and your own fonts (Google Fonts and TTF files) are in the same **Font family** list.
+
 !!! note "Peripage A6 on new iPhones"
     On iPhone 17 and newer an A6 may freeze while printing. Set **Print density** to *light* and **Print mode** to *photo*.
 
