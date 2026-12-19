@@ -6,7 +6,9 @@
 // Sources:
 //  - the pages in the menu of mkdocs.yml (a page that is not in the menu is left out), without the pages in KIHAGY
 //  - the settings of the app: __Claude_Code_docs/agent_kb/make_settings_schema.js, run on the www folder.
-//    The default www is the STABLE worktree (the released version): nothing unreleased gets into the guide
+//    The default www is the STABLE worktree (the released version): nothing unreleased gets into the guide. When the
+//    Experimental version is ahead and its news are on the website, pass the main www: the guide then says that it
+//    covers the Experimental version. An older version than the current guide's is refused.
 // Left out: private rows (csakbenke), the devices that are not public (csakbenke / csakambassador in ble_devices.js),
 // internal keys. The build STOPS if a name in TILTOTT is in the result.
 
@@ -237,6 +239,12 @@ function betutipusok() {
 
 // ------------------------------------------------------------------ the file
 var verzio = olvas(path.join(WWW, 'version.js')).match(/app_version\s*=\s*'([^']+)'/)[1];
+var kiserleti = /app_channel\s*=\s*'nightly'/.test(olvas(path.join(WWW, 'version.js')));
+function szamok(v) { return v.split('.').reduce(function(a, x) { return a * 1000 + Number(x); }, 0); }
+fs.readdirSync(path.join(DOCS, 'assets', 'documentation')).forEach(function(f) {
+  var m = f.match(/^MysterSmith-Guide_v([\d.]+)\.md$/);
+  if (m && szamok(m[1]) > szamok(verzio)) { console.error('STOPPED: the current guide is v' + m[1] + ', this www is v' + verzio + ' - pass the www of the newer version'); process.exit(1); }
+});
 var datum = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 var oldalak = menu().filter(function(o) { return KIHAGY.indexOf(o.md) < 0; });
 var SET_CIM = 'All settings of the app';
@@ -246,7 +254,8 @@ var ki = [
   '',
   'The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A.I. assistants.',
   '',
-  '* Covers: MysterSmith **v' + verzio + '** (Android and iOS)',
+  '* Covers: MysterSmith **v' + verzio + '**' + (kiserleti ? ' **Experimental**' : '') + ' (Android and iOS)' +
+    (kiserleti ? '. The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet' : ''),
   '* Updated: ' + datum,
   '* Always the latest, with pictures and videos: ' + SITE,
   '',
@@ -261,7 +270,8 @@ var ki = [
   '5. **Say what is needed:** an add-on, a subscription, a device, Android only or iOS only.',
   '6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output. Order of a setup from zero: account, devices, input settings, the trigger and its action, the look (CUSTOMIZE ...), a test, SAVE AS NEW, START ROUTINE. Mention the special needs of the devices too (e.g. a smart pen writes only on its own paper).',
   '   Don\'t tell the user to change a setting whose default is already right: say that it is the default.',
-  '7. If a menu described here is missing in the app, the app may be older than v' + verzio + ' (the version number is on the home screen), or the feature / device is not enabled yet.',
+  '7. If a menu described here is missing in the app, the app may be older than v' + verzio + ' (the version number is on the home screen), or the feature / device is not enabled yet.' +
+    (kiserleti ? ' Ask whether the user has the Stable or the Experimental version (Settings -> APP VERSION -> Current release channel) before suggesting something that is only in the Experimental one.' : ''),
   '8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.',
   '9. If you can\'t solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.',
   '10. Never ask for passwords, PIN codes, API keys or activation codes.',
@@ -312,7 +322,7 @@ fs.readdirSync(LETOLTES).forEach(function(f) { if (/^MysterSmith-Guide_v.*\.md$/
 fs.writeFileSync(path.join(LETOLTES, nev), eredmeny);
 var oldal = fs.readFileSync(path.join(DOCS, AI_OLDAL), 'utf8');
 var uj = oldal.replace(/MysterSmith-Guide_v[\d.]+\.md/g, nev)
-  .replace(/(This guide covers MysterSmith )\*\*v[\d.]+\*\*, updated [^.\n]+\./, '$1**v' + verzio + '**, updated ' + datum + '.');
+  .replace(/(This guide covers MysterSmith )\*\*v[\d.]+\*\*(?: \(Experimental\))?, updated [^.\n]+\./, '$1**v' + verzio + '**' + (kiserleti ? ' (Experimental)' : '') + ', updated ' + datum + '.');
 if (uj.indexOf(nev) < 0 || uj.indexOf('updated ' + datum + '.') < 0) { console.log('CHECK, the link / the date was not found on ' + AI_OLDAL); }
 if (uj != oldal) { fs.writeFileSync(path.join(DOCS, AI_OLDAL), uj); }
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');

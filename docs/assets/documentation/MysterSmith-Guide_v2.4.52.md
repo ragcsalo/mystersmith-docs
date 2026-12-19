@@ -2,7 +2,7 @@
 
 The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A.I. assistants.
 
-* Covers: MysterSmith **v2.4.51** (Android and iOS)
+* Covers: MysterSmith **v2.4.52** **Experimental** (Android and iOS). The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet
 * Updated: 19 December 2026
 * Always the latest, with pictures and videos: https://mystersmith.info/
 
@@ -17,7 +17,7 @@ The user gave you this file to get help with MysterSmith, an app for professiona
 5. **Say what is needed:** an add-on, a subscription, a device, Android only or iOS only.
 6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output. Order of a setup from zero: account, devices, input settings, the trigger and its action, the look (CUSTOMIZE ...), a test, SAVE AS NEW, START ROUTINE. Mention the special needs of the devices too (e.g. a smart pen writes only on its own paper).
    Don't tell the user to change a setting whose default is already right: say that it is the default.
-7. If a menu described here is missing in the app, the app may be older than v2.4.51 (the version number is on the home screen), or the feature / device is not enabled yet.
+7. If a menu described here is missing in the app, the app may be older than v2.4.52 (the version number is on the home screen), or the feature / device is not enabled yet. Ask whether the user has the Stable or the Experimental version (Settings -> APP VERSION -> Current release channel) before suggesting something that is only in the Experimental one.
 8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.
 9. If you can't solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.
 10. Never ask for passwords, PIN codes, API keys or activation codes.
@@ -54,6 +54,7 @@ The user gave you this file to get help with MysterSmith, an app for professiona
     * Printers
     * The WEB-screen
     * Virtual Dice
+    * Augmented Reality
     * MysterBox
     * PeekBoard firmware update
     * WEB-polling and Send to API
@@ -2417,6 +2418,165 @@ With **Mimic connected dice** on, the virtual die of the Mystery Watch shows **t
 
 > **Note**
 > While it is connected, the hands of the watch stay at **10:10**: the watch tells which side is up only as an answer to a time command. To set the time, use TimeSmith.
+
+## Augmented Reality
+
+Source: https://mystersmith.info/user-guide/augmented-reality/ (User Guide > Output)
+
+The spectator points **their own phone** at a small printed symbol - on your business card, an envelope, a table tent, the wall - and the revelation appears **on the symbol**, in the camera picture: their playing card turns over, the dice tumble and stop on their numbers, the word they only thought of burns itself into a sheet of paper. The symbol itself disappears from the paper meanwhile.
+
+The spectator installs **nothing**: the camera is a simple web page, the same one for everybody. The printed symbol, the **AR marker**, is yours: what it shows is decided by you in MysterSmith, before the show or in the last second.
+
+> **The spectator's page: VuzAR.app**
+> This is the only thing the spectator has to open, in the browser of their own phone:
+>
+> **[VuzAR.app](https://vuzar.app)**
+>
+> It is the **same address for everybody**, and there is nothing on it about MysterSmith or about you. The marker itself tells the page what to show.
+
+> **For subscribers, from v2.4.52 of the Experimental version**
+> Augmented Reality comes with **every MysterSmith subscription** ([MINI, BASIC and PREMIUM](https://mystersmith.info/subscriptions/subscription-plans/)). At the moment it is only in the **Experimental** version, from **v2.4.52**. See [Download the app](https://mystersmith.info/about-mystersmith/download-the-app/) about the two versions.
+
+### Your first marker, step by step
+
+1. Open **Settings → Output / Screens → AUGMENTED REALITY → AR markers → Manage**.
+2. Tap **+ New AR marker**, type a name (only you see it), then tap one of the three **designs**.
+3. In **What it shows** choose **Playing card**, in **Value** choose **A fixed value**, and type `qh` (the Queen of Hearts).
+4. Tap **Save and close**.
+5. Open the marker again and tap **Show full screen**.
+6. Take **another phone**, open **[VuzAR.app](https://vuzar.app)** on it, tap **Start**, allow the camera, and point it at the marker.
+
+The Queen of Hearts appears on the marker. Now change the value, save it, and look at the marker again.
+
+> **Send the address with one tap**
+> The address is in the app too: in **Settings → AUGMENTED REALITY**, and at the top of the **AR MARKERS** sheet. One tap copies it, so you can send it to the spectator, or make a QR code of it.
+
+### The markers
+
+You can have up to **20 markers**. Every marker is different and belongs to your account: it knows what **you** set for it, whoever looks at it.
+
+**The design** - *The Eye*, *ESP symbols* or *Constellation* - is chosen when you make the marker and can't be changed later. The designs work the same way, choose the one that suits your story.
+
+In the list, a tap on a marker opens its settings. You also see there how many times it was looked at (**seen 12x**), and at the bottom of its settings **when** it was seen last.
+
+#### Printing it
+
+* **Print with connected printer** - appears when a [printer](https://mystersmith.info/user-guide/printers/) is connected (a thermal printer or the color photo printer). Choose the size: it is the size of the **black frame**. Needs the [Printers](https://mystersmith.info/purchase-add-ons/printers/) add-on or a subscription.
+* **Save to gallery** - the marker as a picture, to print it at home, put it on your business card or send it to a print shop.
+* **Show full screen** - no printing at all: the marker is shown on **your** phone. A tap closes it.
+
+For a marker that works quickly and reliably:
+
+* Keep it **black on white**, with the **white margin** around the black frame. Nothing dark should touch the frame.
+* Don't crop, stretch or recolor it, and don't write on it.
+* Print it **as big as you can**: a small one needs the phone closer. For a business card 20-25 mm is about the smallest size worth trying - test yours with more than one phone.
+* Matte paper is better than glossy: a reflection can hide a part of the marker.
+
+> **Deleting a marker**
+> When you delete a marker, its printed copies show **nothing** any more, and it can't be undone. To reuse a printed marker, just change what it shows.
+
+### What it can show
+
+| What it shows | What the spectator sees | Examples for the value |
+|---|---|---|
+| **Playing card** | a face-down card that stands up and turns over | `qh`, `10s`, `ad` |
+| **Word / short sentence** | a yellow sticky note, and the handwriting burns into it with smoke (max. 40 characters) | `Amazing`, `See you in Paris` |
+| **Number** | the same, with a number | `42` |
+| **Color** | a white card, and the paint spreads over it | `red`, `turquoise`, `#ff8800` |
+| **ESP symbol** | an ESP card that turns over | `circle`, `cross`, `waves`, `square`, `star`, `triangle`, `infinity` |
+| **Magic square** | a 4x4 magic square on old parchment, its numbers appear one by one | `22` - `117` |
+| **Dice (1-3)** | 1 to 3 dice are rolled and stop on your numbers | `612` = 6, 1 and 2 |
+| **Emoji** | an emoji that pops out of the marker | `happy`, `love`, `wink`, `cool`, `sad`, `angry`, `wow`, `laugh`, `kiss`... |
+| **Billiard ball** | a billiard ball that bounces and stops with its number in front | `1` - `15` |
+| **Time (clock)** | a clock that turns to the time and stops | `7:35`, `19:35`, `7:35 pm` |
+| **Drawing** | a drawing that burns into white paper | *(last upload only)* |
+| **Photo** | an instant photo that develops in front of their eyes | *(last upload only)* |
+| **Automatic** | whatever you uploaded last - the marker finds out what it is | *(last upload only)* |
+
+**Card back** (playing cards): red, blue, black, green or gold.
+
+**Clock** (times): **Alarm clock** (a classic one, with hands), **Digital clock** (a retro clock with flipping numbers) or **Hand drawn clock**.
+
+#### The view
+
+**View** decides how the revelation sits on the marker:
+
+* **3D standing (on a table)** - it stands up from a marker that lies on the table,
+* **3D flat (on a wall)** - for a marker that is on a wall or is held up towards the phone,
+* **2D flat** - a flat picture on the marker, like a print.
+
+Your choice is the default. VuzAR.app has the same three buttons, so it can be changed there too.
+
+### Where the value comes from
+
+#### A fixed value
+
+You type it in the marker's settings. Good for a force: the marker can be printed weeks before the show.
+
+#### The last upload (live)
+
+The marker shows **the last thing you uploaded**, so the spectator can choose freely, and the marker follows. You upload with an **action**, from any trigger: a remote button, a gesture, the volume buttons, or automatically after a text recognition. The actions are in the **Augmented Reality** group:
+
+| Action | What it uploads |
+|---|---|
+| **save last text as AR source** | the current item of the [Text Buffer](https://mystersmith.info/user-guide/text-buffer/) - a card, a number, a word, a time... |
+| **save Doodle drawing as AR source** | the drawing on the [Doodle screen](https://mystersmith.info/user-guide/doodle-screen/) |
+| **save last image as AR drawing** | the last image of the [Image Buffer](https://mystersmith.info/user-guide/image-buffer/), shown as a drawing (e.g. an [A.I. drawing](https://mystersmith.info/user-guide/ai-drawings/)) |
+| **save last image as AR photo** | the last image of the Image Buffer, shown as a photo |
+
+* **A short vibration:** it is uploaded. **A double vibration:** it is not (no internet, or the buffer is empty).
+* The marker shows the newest upload **that fits its type**. A *Playing card* marker stays with the last card, even if you uploaded a number after it.
+* If the spectator is already looking at the marker when you upload, it appears in a few seconds. There is no need to reload anything.
+* An upload is kept for **24 hours**, then it is deleted from our server. So after a day a *last upload* marker shows nothing until you upload again.
+
+> **Automatic**
+> An *Automatic* marker recognizes a card (`qh`), an ESP symbol, an emoji name, a color, a time (`7:35`) and a number; any other text is shown as a word. Dice, the magic square and the billiard ball have to be chosen by their own type, because their values are simple numbers.
+
+### Save permanent value on spectator's phone
+
+Normally everybody sees what the marker shows **now**. With this switch on, **every phone keeps showing what it saw first** from the marker:
+
+* Anna points her phone at your business card, and sees **her** card, the Queen of Hearts.
+* Later you perform for Ben, and the same printed marker shows **his** card, the 7 of Spades.
+* When Anna shows your business card to her friends a week later, she still sees the Queen of Hearts.
+
+So you can give away the same business card to everybody, and everybody keeps their own miracle.
+
+* It is remembered by the **browser** of the phone: in another browser or in a private / incognito tab the marker is new again.
+* The memory lasts about **400 days** from the last look.
+* Switching it off shows the current value to everybody again.
+* Before a show, always test with a phone (or a private tab) that has not seen the marker yet.
+
+### During the show
+
+1. Let the spectator open **VuzAR.app** on **their own** phone: they type it in, or scan your QR code.
+2. They tap **Start** and **allow the camera**. The page works in the normal browser of the phone (Safari on iPhone, Chrome on Android).
+3. They point the camera at the marker. The whole black frame has to be visible; holding it steady for a moment helps.
+
+The phone needs an **internet connection**: the first opening downloads the page, and the value comes from our server.
+
+> **Let it arrive first**
+> With a *last upload* marker, upload **before** the spectator looks at the marker - wait for the short vibration, then give them the card.
+
+### Troubleshooting
+
+> **I don't see AUGMENTED REALITY in the Settings**
+> It is in the **Experimental** version from **v2.4.52**, for **subscribers**. If you have just subscribed, restart the app while you are online and signed in.
+
+> **The camera doesn't start**
+> The spectator has to **allow** the camera. If they tapped *Don't allow*, the page has to be reloaded, or the camera has to be allowed for it in the settings of the browser. A page opened **inside another app** (Facebook, Instagram, Messenger...) often can't use the camera: open it in Safari or Chrome.
+
+> **The camera works, but nothing appears on the marker**
+> * The marker has no value yet: choose what it shows, or upload something that fits its type.
+> * The last upload is older than 24 hours.
+> * The marker is too small, too far, too dark, or a reflection covers it.
+> * The phone has no internet connection.
+
+> **It shows an old value**
+> **Save permanent value on spectator's phone** is on, and this phone has already seen the marker. See above.
+
+> **What happens if my subscription ends?**
+> You can't make or change markers, or upload new values, until you renew it.
 
 ## MysterBox
 
@@ -4807,7 +4967,7 @@ An action shows up in the app's action picker only when you can use it: when the
 > **Using the code**
 > The **Code** is the action's internal name, for `action=` links: `mystersmith://?action=vibrate_short,pause2,blackscreen_show`. Actions marked *asks for a #ID* need a number, so they **can't go into an `action=` list** (there they run without an ID: "can't find #0"). Use the URL parameter written in their row instead, e.g. `imagetemplatedoodle=9` for *image template to Doodle screen* #9. Example: `mystersmith://?action=poll_once,pause3&imagetemplategenerate=9`.
 
-*554 actions in 51 groups. This list is updated from time to time - the app may already have a few more.*
+*558 actions in 52 groups. This list is updated from time to time - the app may already have a few more.*
 
 ### General
 
@@ -5026,6 +5186,17 @@ An action shows up in the app's action picker only when you can use it: when the
 | roll virtual dice (fake) | `virtual_dice_roll_fake` |  |
 | virtual dice: fake next roll | `virtual_dice_fake_next` |  |
 | save virtual dice to text buffer | `virtual_dice_to_textbuffer` |  |
+
+### Augmented Reality
+
+*Needs: a subscription (MINI, BASIC or PREMIUM)*
+
+| Action | Code | Needs / notes |
+|---|---|---|
+| save last text as AR source | `ar_text_source` |  |
+| save Doodle drawing as AR source | `ar_doodle_source` |  |
+| save last image as AR drawing | `ar_image_drawing_source` |  |
+| save last image as AR photo | `ar_image_photo_source` |  |
 
 ### Doodle screen
 

@@ -1,0 +1,4 @@
+# the guide for A.I. assistants is for the users who download it from the website, not for the search engines
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+</IfModule>
