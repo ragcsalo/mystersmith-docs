@@ -115,6 +115,7 @@ function igenyek(osztalyok, felt) {
     else if (c == 'subscriberes') { ki.push('subscription'); }
     else if (c == 'imgtpl_addones') { ki.push('Image Template Editor (subscription or add-on)'); }
     else if (c == 'predphoto_addones') { ki.push('Prediction Photo (subscription or add-on)'); }
+    else if (c == 'ar_addones') { ki.push('a subscription (MINI, BASIC or PREMIUM)'); }
   });
   if (felt.some(function(f) { return f.indexOf('printers_addon') >= 0; })) { ki.push('Printers add-on'); }
   ki = ki.filter(function(x, i) { return ki.indexOf(x) == i; });

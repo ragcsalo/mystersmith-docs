@@ -91,6 +91,7 @@ nav:
     - Printers: user-guide/printers.md
     - The WEB-screen: user-guide/webscreen.md
     - Virtual Dice: user-guide/virtual-dice.md
+    - Augmented Reality: user-guide/augmented-reality.md
     - MysterBox: user-guide/mysterbox.md
     - PeekBoard firmware update: user-guide/peekboard-firmware-update.md
   - Connections:

@@ -7,7 +7,7 @@ An action shows up in the app's action picker only when you can use it: when the
 !!! tip "Using the code"
     The **Code** is the action's internal name, for `action=` links: `mystersmith://?action=vibrate_short,pause2,blackscreen_show`. Actions marked *asks for a #ID* need a number, so they **can't go into an `action=` list** (there they run without an ID: "can't find #0"). Use the URL parameter written in their row instead, e.g. `imagetemplatedoodle=9` for *image template to Doodle screen* #9. Example: `mystersmith://?action=poll_once,pause3&imagetemplategenerate=9`.
 
-*554 actions in 51 groups. This list is updated from time to time - the app may already have a few more.*
+*558 actions in 52 groups. This list is updated from time to time - the app may already have a few more.*
 
 ---
 
@@ -250,6 +250,19 @@ An action shows up in the app's action picker only when you can use it: when the
 | roll virtual dice (fake) | `virtual_dice_roll_fake` |  |
 | virtual dice: fake next roll | `virtual_dice_fake_next` |  |
 | save virtual dice to text buffer | `virtual_dice_to_textbuffer` |  |
+
+---
+
+## Augmented Reality
+
+*Needs: a subscription (MINI, BASIC or PREMIUM)*
+
+| Action | Code | Needs / notes |
+|---|---|---|
+| save last text as AR source | `ar_text_source` |  |
+| save Doodle drawing as AR source | `ar_doodle_source` |  |
+| save last image as AR drawing | `ar_image_drawing_source` |  |
+| save last image as AR photo | `ar_image_photo_source` |  |
 
 ---
 
