@@ -9,6 +9,13 @@ The spectator points **their own phone** at a small printed symbol &ndash; on yo
 
 The spectator installs **nothing**: the camera is a simple web page, the same one for everybody. The printed symbol, the **AR marker**, is yours: what it shows is decided by you in MysterSmith, before the show or in the last second.
 
+!!! success "The spectator's page: VuzAR.app"
+    This is the only thing the spectator has to open, in the browser of their own phone:
+
+    **[VuzAR.app](https://vuzar.app){ .md-button .md-button--primary target="_blank" }**
+
+    It is the **same address for everybody**, and there is nothing on it about MysterSmith or about you. The marker itself tells the page what to show.
+
 !!! info "For subscribers, from v2.4.52 of the Experimental version"
     Augmented Reality comes with **every MysterSmith subscription** ([MINI, BASIC and PREMIUM](../subscriptions/subscription-plans.md)). At the moment it is only in the **Experimental** version, from **v2.4.52**. See [Download the app](../about-mystersmith/download-the-app.md) about the two versions.
 
@@ -23,12 +30,12 @@ The spectator installs **nothing**: the camera is a simple web page, the same on
 3. In **What it shows** choose **Playing card**, in **Value** choose **A fixed value**, and type `qh` (the Queen of Hearts).
 4. Tap **Save and close**.
 5. Open the marker again and tap **Show full screen**.
-6. Take **another phone**, open **the spectator's page** on it, tap **Start**, allow the camera, and point it at the marker.
+6. Take **another phone**, open **[VuzAR.app](https://vuzar.app){ target="_blank" }** on it, tap **Start**, allow the camera, and point it at the marker.
 
 The Queen of Hearts appears on the marker. Now change the value, save it, and look at the marker again.
 
-!!! tip "The address of the spectator's page"
-    You find it in **Settings → AUGMENTED REALITY**, and at the top of the **AR MARKERS** sheet. One tap copies it, so you can send it to the spectator, or make a QR code of it. It is **not written here** on purpose: a curious spectator who searches for the address should not find this page.
+!!! tip "Send the address with one tap"
+    The address is in the app too: in **Settings → AUGMENTED REALITY**, and at the top of the **AR MARKERS** sheet. One tap copies it, so you can send it to the spectator, or make a QR code of it.
 
 ---
 
@@ -88,7 +95,7 @@ For a marker that works quickly and reliably:
 * **3D flat (on a wall)** &ndash; for a marker that is on a wall or is held up towards the phone,
 * **2D flat** &ndash; a flat picture on the marker, like a print.
 
-Your choice is the default. The spectator's page has the same three buttons, so it can be changed there too.
+Your choice is the default. VuzAR.app has the same three buttons, so it can be changed there too.
 
 ---
 
@@ -138,7 +145,7 @@ So you can give away the same business card to everybody, and everybody keeps th
 
 ## During the show
 
-1. Let the spectator open the page on **their own** phone, or have it ready as a QR code.
+1. Let the spectator open **VuzAR.app** on **their own** phone: they type it in, or scan your QR code.
 2. They tap **Start** and **allow the camera**. The page works in the normal browser of the phone (Safari on iPhone, Chrome on Android).
 3. They point the camera at the marker. The whole black frame has to be visible; holding it steady for a moment helps.
 
