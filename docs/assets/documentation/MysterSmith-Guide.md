@@ -58,7 +58,7 @@ The user gave you this file (or its link) to get help with MysterSmith, an app f
     * Printers: https://mystersmith.info/user-guide/printers/
     * The WEB-screen: https://mystersmith.info/user-guide/webscreen/
     * Virtual Dice: https://mystersmith.info/user-guide/virtual-dice/
-    * Augmented Reality: https://mystersmith.info/user-guide/augmented-reality/
+    * Augmented Reality: https://mystersmith.info/assets/documentation/MysterSmith-Guide_augmented-reality.md
     * MysterBox: https://mystersmith.info/user-guide/mysterbox/
     * PeekBoard firmware update: https://mystersmith.info/user-guide/peekboard-firmware-update/
     * WEB-polling and Send to API: https://mystersmith.info/user-guide/web-polling-and-send-to-api/

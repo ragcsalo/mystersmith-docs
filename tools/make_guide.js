@@ -62,6 +62,12 @@ function menu() {
   return ki;
 }
 
+// A page hidden from the search engines ("noindex: true": a robots meta in its HTML) can't be opened by Gemini, while the .md files can
+// (the user's test, 2026-12-20): such a page is a file too, and the Contents links that.
+function rejtett(md) { return /^---\n[\s\S]*?\nnoindex:\s*true\s*\n[\s\S]*?---\n/.test(olvas(path.join(DOCS, md))); }
+function rejtett_fajl(md) { return 'MysterSmith-Guide_' + path.posix.basename(md); }
+function ai_url(md) { return rejtett(md) ? LETOLTES_URL + rejtett_fajl(md) : oldal_url(md); }
+
 function oldal_url(md) { return SITE + md.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '/'); }
 
 // a link of the page -> absolute (or only its text, if it jumps inside the page)
@@ -295,8 +301,8 @@ var ki = [
 var resz = '';
 oldalak.forEach(function(o) {
   if (o.resz != resz) { resz = o.resz; ki.push('* **' + resz + '**'); }
-  if (o.cim != resz || o.csoport) { ki.push('    * ' + o.cim + ': ' + oldal_url(o.md)); }
-  else { ki[ki.length - 1] += ': ' + oldal_url(o.md); }
+  if (o.cim != resz || o.csoport) { ki.push('    * ' + o.cim + ': ' + ai_url(o.md)); }
+  else { ki[ki.length - 1] += ': ' + ai_url(o.md); }
 });
 ki.push('* **' + SET_CIM + '**', '    * Settings of the app: ' + LETOLTES_URL + NEV_SET_APP, '    * Settings of the devices (MY DEVICES): ' + LETOLTES_URL + NEV_SET_ESZK, '');
 
@@ -344,14 +350,23 @@ var CEL = path.join(CEL_MAPPA, NEV);
 fs.mkdirSync(CEL_MAPPA, { recursive: true });
 fs.writeFileSync(CEL, eredmeny);
 
+// the hidden pages as files
+var FAJLOK = {};
+FAJLOK[NEV] = eredmeny;
+FAJLOK[NEV_SET_APP] = set_app;
+FAJLOK[NEV_SET_ESZK] = set_eszk;
+oldalak.filter(function(o) { return rejtett(o.md); }).forEach(function(o) {
+  FAJLOK[rejtett_fajl(o.md)] = ['# MysterSmith Guide: ' + o.cim, '',
+    'A part of the MysterSmith Guide (v' + verzio + (kiserleti ? ' Experimental' : '') + ', ' + datum + '). The whole guide, with the instructions for the A.I. assistant: ' + LETOLTES_URL + NEV,
+    '', 'The same page for the user, with pictures: ' + oldal_url(o.md), '', atalakit(o.md)].join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+});
+
 // the website: the download, in the source (docs) and at once in the built site too, ready to upload without a build (user, 2026-12-20)
 var SITE_MAPPA = path.join(GYOKER, 'site', 'assets', 'documentation');
 [LETOLTES, SITE_MAPPA].forEach(function(m) {
   fs.mkdirSync(m, { recursive: true });
-  fs.writeFileSync(path.join(m, NEV), eredmeny);
-  fs.writeFileSync(path.join(m, NEV_SET_APP), set_app);
-  fs.writeFileSync(path.join(m, NEV_SET_ESZK), set_eszk);
+  Object.keys(FAJLOK).forEach(function(n) { fs.writeFileSync(path.join(m, n), FAJLOK[n]); });
 });
 fs.copyFileSync(path.join(LETOLTES, '.htaccess'), path.join(SITE_MAPPA, '.htaccess'));
-console.log('to upload from ' + SITE_MAPPA + ': ' + [NEV, NEV_SET_APP, NEV_SET_ESZK].join(', '));
+console.log('to upload from ' + SITE_MAPPA + ': ' + Object.keys(FAJLOK).join(', '));
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');
