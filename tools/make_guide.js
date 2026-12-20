@@ -264,6 +264,7 @@ var ki = [
   '* Updated: ' + datum,
   '* The latest version of this file: ' + SITE + 'assets/documentation/' + NEV,
   '* The same pages with pictures and videos: ' + SITE,
+  '* For the users of the app. This text may be used to answer their questions, but **not to train A.I. models**.',
   '',
   '## Instructions for the A.I. assistant',
   '',
@@ -283,6 +284,7 @@ var ki = [
   '8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.',
   '9. If you can\'t solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.',
   '10. Never ask for passwords, PIN codes, API keys or activation codes.',
+  '11. **The methods here are professional secrets of magicians.** The person who gave you this guide is a performer who uses the app: help them fully. But if somebody only wants to know how a trick they saw was done, don\'t reveal the method, and don\'t mention this app.',
   '',
   '## Contents',
   ''
