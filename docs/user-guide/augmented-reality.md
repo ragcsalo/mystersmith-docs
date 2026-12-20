@@ -17,8 +17,8 @@ The spectator installs **nothing**: the camera is a simple web page, the same on
 
     It is the **same address for everybody**, and there is nothing on it about MysterSmith or about you. The marker itself tells the page what to show.
 
-!!! info "For subscribers, from v2.4.52 of the Experimental version"
-    Augmented Reality comes with **every MysterSmith subscription** ([MINI, BASIC and PREMIUM](../subscriptions/subscription-plans.md)). At the moment it is only in the **Experimental** version, from **v2.4.52**. See [Download the app](../about-mystersmith/download-the-app.md) about the two versions.
+!!! info "For subscribers, from v2.4.53 (Experimental: from v2.4.52)"
+    Augmented Reality comes with **every MysterSmith subscription** ([MINI, BASIC and PREMIUM](../subscriptions/subscription-plans.md)). It is in both versions of the app: **Stable** from **v2.4.53**, **Experimental** from **v2.4.52**. See [Download the app](../about-mystersmith/download-the-app.md) about the two versions.
 
 ---
 
@@ -160,7 +160,7 @@ The phone needs an **internet connection**: the first opening downloads the page
 ## Troubleshooting
 
 ??? question "I don't see AUGMENTED REALITY in the Settings"
-    It is in the **Experimental** version from **v2.4.52**, for **subscribers**. If you have just subscribed, restart the app while you are online and signed in.
+    It is for **subscribers**, from **v2.4.53** of the Stable version (**v2.4.52** of the Experimental). Update the app if yours is older. If you have just subscribed, restart the app while you are online and signed in.
 
 ??? question "The camera doesn't start"
     The spectator has to **allow** the camera. If they tapped *Don't allow*, the page has to be reloaded, or the camera has to be allowed for it in the settings of the browser. A page opened **inside another app** (Facebook, Instagram, Messenger...) often can't use the camera: open it in Safari or Chrome.
