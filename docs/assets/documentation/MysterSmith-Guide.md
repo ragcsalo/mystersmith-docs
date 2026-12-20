@@ -2,7 +2,7 @@
 
 The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A.I. assistants.
 
-* Covers: MysterSmith **v2.4.53** **Experimental** (Android and iOS). The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet
+* Covers: MysterSmith **v2.4.53** (Android and iOS)
 * Updated: 20 December 2026
 * The latest version of this file: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
 * The same pages with pictures and videos: https://mystersmith.info/
@@ -20,7 +20,7 @@ The user gave you this file (or its link) to get help with MysterSmith, an app f
 5. **Say what is needed:** an add-on, a subscription, a device, Android only or iOS only.
 6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output. Order of a setup from zero: account, devices, input settings, the trigger and its action, the look (CUSTOMIZE ...), a test, SAVE AS NEW, START ROUTINE. Mention the special needs of the devices too (e.g. a smart pen writes only on its own paper).
    Don't tell the user to change a setting whose default is already right: say that it is the default.
-7. If a menu described here is missing in the app, the app may be older than v2.4.53 (the version number is on the home screen), or the feature / device is not enabled yet. Ask whether the user has the Stable or the Experimental version (Settings -> APP VERSION -> Current release channel) before suggesting something that is only in the Experimental one.
+7. If a menu described here is missing in the app, the app may be older than v2.4.53 (the version number is on the home screen), or the feature / device is not enabled yet.
 8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.
 9. If you can't solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.
 10. Never ask for passwords, PIN codes, API keys or activation codes.

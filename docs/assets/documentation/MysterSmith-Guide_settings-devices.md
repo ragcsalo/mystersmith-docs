@@ -1,6 +1,6 @@
 # MysterSmith Guide: settings of the devices (MY DEVICES)
 
-A part of the MysterSmith Guide (v2.4.53 Experimental, 20 December 2026). The whole guide, with the instructions for the A.I. assistant: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
+A part of the MysterSmith Guide (v2.4.53, 20 December 2026). The whole guide, with the instructions for the A.I. assistant: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
 
 The other settings of the app: https://mystersmith.info/assets/documentation/MysterSmith-Guide_settings-app.md
 
