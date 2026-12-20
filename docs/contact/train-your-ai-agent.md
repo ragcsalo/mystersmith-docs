@@ -15,19 +15,29 @@ It is one text file with everything the A.I. needs: this whole website (without 
 
 ---
 
-## The quick way: one chat
+## The quick way: give it the link
 
-1. **Download** the guide with the button above.
-2. Open a **new chat** in your A.I. app, and **attach the file** (the **+** or paper clip button).
-3. **Ask your question** in the same message.
+Nothing to download: open a **new chat** in your A.I. app, paste this line, and write your question under it.
 
-The A.I. knows the guide only in that chat. In a new chat you have to attach it again.
+```
+Read this guide first: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
+```
+
+The A.I. reads the beginning of the guide, then opens the pages it needs.
+
+!!! tip "Even easier from the app"
+
+    **User Guide → Ask your A.I.** in MysterSmith (from v2.4.53) copies your question, your current setup and this link together. You only have to paste it.
+
+**Your A.I. can't open the link?** Then **download** the guide with the button above, and **attach the file** to your message (the **+** or paper clip button).
+
+The A.I. knows the guide only in that chat. In a new chat you have to give it again.
 
 ---
 
 ## The better way: teach it once
 
-Save the guide in a project or a notebook of your A.I., and every chat you start there can use it.
+Save the **downloaded file** in a project or a notebook of your A.I., and every chat you start there can use it. This is the best for longer work: the A.I. has the whole guide, not only the pages it opens.
 
 **ChatGPT**
 

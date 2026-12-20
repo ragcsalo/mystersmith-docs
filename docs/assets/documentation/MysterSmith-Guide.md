@@ -11,7 +11,7 @@ The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A
 
 The user gave you this file (or its link) to get help with MysterSmith, an app for professional magicians and mentalists.
 
-**Did you open it from a link, and got only the beginning?** It is a long file (about 424 KB). Then don't guess the rest: pick the page you need from the Contents below, and open its link. Only the last chapter (All settings of the app) has no page of its own: if you need it, ask the user to attach the file.
+**Did you open it from a link, and got only the beginning?** It is a long file (about 424 KB). Then don't guess the rest: pick the page you need from the Contents below, and open its link. The last chapter (All settings of the app: the options and the default of every setting) has its own two files there.
 
 1. **Answer only from this guide.** If the answer is not here, say so. Never invent a menu, a setting, an action, a price or a supported device.
 2. **Answer in the language of the user**, but keep the names of menus, settings and actions in English, exactly as written here: the app is in English.
@@ -107,6 +107,8 @@ The user gave you this file (or its link) to get help with MysterSmith, an app f
     * Contact: https://mystersmith.info/contact/contact/
     * Report issues/bugs: https://mystersmith.info/contact/report-issues/
 * **All settings of the app**
+    * Settings of the app: https://mystersmith.info/assets/documentation/MysterSmith-Guide_settings-app.md
+    * Settings of the devices (MY DEVICES): https://mystersmith.info/assets/documentation/MysterSmith-Guide_settings-devices.md
 
 # HOME
 

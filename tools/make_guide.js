@@ -28,6 +28,10 @@ var DOCS = path.join(GYOKER, 'docs');
 var CEL_MAPPA = MS + '__egyebek/Guide for A.I. agents';
 var SITE = 'https://mystersmith.info/';
 var NEV = 'MysterSmith-Guide.md';
+// the last chapter (the settings) as two small files too: an A.I. that gets the link of the guide reads only its beginning, and this
+// chapter has no page on the website (the user's Gemini test, 2026-12-20)
+var NEV_SET_APP = 'MysterSmith-Guide_settings-app.md', NEV_SET_ESZK = 'MysterSmith-Guide_settings-devices.md';
+var LETOLTES_URL = SITE + 'assets/documentation/';
 var LETOLTES = path.join(DOCS, 'assets', 'documentation');
 
 // in the menu, but no use for an A.I.
@@ -262,14 +266,14 @@ var ki = [
   '* Covers: MysterSmith **v' + verzio + '**' + (kiserleti ? ' **Experimental**' : '') + ' (Android and iOS)' +
     (kiserleti ? '. The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet' : ''),
   '* Updated: ' + datum,
-  '* The latest version of this file: ' + SITE + 'assets/documentation/' + NEV,
+  '* The latest version of this file: ' + LETOLTES_URL + NEV,
   '* The same pages with pictures and videos: ' + SITE,
   '',
   '## Instructions for the A.I. assistant',
   '',
   'The user gave you this file (or its link) to get help with MysterSmith, an app for professional magicians and mentalists.',
   '',
-  '**Did you open it from a link, and got only the beginning?** It is a long file (about ' + '@@KB@@' + ' KB). Then don\'t guess the rest: pick the page you need from the Contents below, and open its link. Only the last chapter (' + SET_CIM + ') has no page of its own: if you need it, ask the user to attach the file.',
+  '**Did you open it from a link, and got only the beginning?** It is a long file (about ' + '@@KB@@' + ' KB). Then don\'t guess the rest: pick the page you need from the Contents below, and open its link. The last chapter (' + SET_CIM + ': the options and the default of every setting) has its own two files there.',
   '',
   '1. **Answer only from this guide.** If the answer is not here, say so. Never invent a menu, a setting, an action, a price or a supported device.',
   '2. **Answer in the language of the user**, but keep the names of menus, settings and actions in English, exactly as written here: the app is in English.',
@@ -294,7 +298,7 @@ oldalak.forEach(function(o) {
   if (o.cim != resz || o.csoport) { ki.push('    * ' + o.cim + ': ' + oldal_url(o.md)); }
   else { ki[ki.length - 1] += ': ' + oldal_url(o.md); }
 });
-ki.push('* **' + SET_CIM + '**', '');
+ki.push('* **' + SET_CIM + '**', '    * Settings of the app: ' + LETOLTES_URL + NEV_SET_APP, '    * Settings of the devices (MY DEVICES): ' + LETOLTES_URL + NEV_SET_ESZK, '');
 
 resz = '';
 oldalak.forEach(function(o) {
@@ -302,14 +306,28 @@ oldalak.forEach(function(o) {
   ki.push('## ' + o.cim, '', 'Source: ' + oldal_url(o.md) + (o.csoport ? ' (' + o.csoport + ')' : ''), '', atalakit(o.md), '');
 });
 
-ki.push('# ' + SET_CIM.toUpperCase(), '',
+var set_bevezeto = [
   'The settings a routine saves, grouped by the section title in the app. Most sections are on the **Settings** page; the devices are in **Settings -> MY DEVICES**; a few are smaller panels opened from another section.',
   '',
   '* *choose an action*: a trigger. Any action of the "List of available actions" can be selected.',
   '* *trigger delay*: see "The delay of Action after ..." on the "Triggers and actions" page.',
   '* *feature*: the setting is visible only if this feature is switched on in **MY ROUTINES -> Enable/disable features -> Manage**. The settings of a device need the device switched on in **MY DEVICES -> Enable/disable BT devices -> Manage**.',
   '* Personal data, API keys and activation codes are not listed here.',
-  '', betutipusok(), beallitasok());
+  ''
+].join('\n');
+var set_betuk = betutipusok(), set_lista = beallitasok();
+ki.push('# ' + SET_CIM.toUpperCase(), '', set_bevezeto, set_betuk, set_lista);
+
+// the same chapter in two files: MY DEVICES, and everything else
+function set_fajl(cim, masik_cim, masik_nev, tartalom) {
+  return ['# MysterSmith Guide: ' + cim, '',
+    'A part of the MysterSmith Guide (v' + verzio + (kiserleti ? ' Experimental' : '') + ', ' + datum + '). The whole guide, with the instructions for the A.I. assistant: ' + LETOLTES_URL + NEV,
+    '', masik_cim + ': ' + LETOLTES_URL + masik_nev, '', set_bevezeto, tartalom].join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+var set_reszek = set_lista.split(/^(?=### )/m);
+function eszkoze(x) { return /^### MY DEVICES\b/.test(x); }
+var set_app = set_fajl('settings of the app', 'The settings of the devices', NEV_SET_ESZK, set_betuk + '\n' + set_reszek.filter(function(x) { return !eszkoze(x); }).join(''));
+var set_eszk = set_fajl('settings of the devices (MY DEVICES)', 'The other settings of the app', NEV_SET_APP, set_reszek.filter(eszkoze).join(''));
 
 var eredmeny = ki.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
 eredmeny = eredmeny.replace('@@KB@@', Math.round(Buffer.byteLength(eredmeny) / 1024));
@@ -331,7 +349,9 @@ var SITE_MAPPA = path.join(GYOKER, 'site', 'assets', 'documentation');
 [LETOLTES, SITE_MAPPA].forEach(function(m) {
   fs.mkdirSync(m, { recursive: true });
   fs.writeFileSync(path.join(m, NEV), eredmeny);
+  fs.writeFileSync(path.join(m, NEV_SET_APP), set_app);
+  fs.writeFileSync(path.join(m, NEV_SET_ESZK), set_eszk);
 });
 fs.copyFileSync(path.join(LETOLTES, '.htaccess'), path.join(SITE_MAPPA, '.htaccess'));
-console.log('to upload: ' + path.join(SITE_MAPPA, NEV));
+console.log('to upload from ' + SITE_MAPPA + ': ' + [NEV, NEV_SET_APP, NEV_SET_ESZK].join(', '));
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');
