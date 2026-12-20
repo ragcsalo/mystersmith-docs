@@ -1,4 +1,4 @@
-// make_guide.js - builds MysterSmith-Guide_v<version>.md into __egyebek/Guide for A.I. agents/ (CEL_MAPPA): the whole User Guide in ONE file, to give to any A.I.
+// make_guide.js - builds MysterSmith-Guide.md into __egyebek/Guide for A.I. agents/ (CEL_MAPPA): the whole User Guide in ONE file, to give to any A.I.
 // (Claude, ChatGPT, Gemini...), so it can answer questions about the app. Run it after the docs or the app changed:
 //
 //   node tools/make_guide.js [path to the app's www folder]
@@ -11,6 +11,9 @@
 //    covers the Experimental version. An older version than the current guide's is refused.
 // Left out: private rows (csakbenke), the devices that are not public (csakbenke / csakambassador in ble_devices.js),
 // internal keys. The build STOPS if a name in TILTOTT is in the result.
+// The file name has no version (user, 2026-12-20): its URL never changes, so an A.I. can be given the link too, and the website's
+// page needs no edit. The version and the date are in the file itself ("Covers:"). The old ..._v<version>.md links are
+// redirected by docs/assets/documentation/.htaccess.
 
 var fs = require('fs');
 var os = require('os');
@@ -24,6 +27,8 @@ var GYOKER = path.join(__dirname, '..');
 var DOCS = path.join(GYOKER, 'docs');
 var CEL_MAPPA = MS + '__egyebek/Guide for A.I. agents';
 var SITE = 'https://mystersmith.info/';
+var NEV = 'MysterSmith-Guide.md';
+var LETOLTES = path.join(DOCS, 'assets', 'documentation');
 
 // in the menu, but no use for an A.I.
 var AI_OLDAL = 'contact/train-your-ai-agent.md';   // the page with the download button
@@ -241,8 +246,8 @@ function betutipusok() {
 var verzio = olvas(path.join(WWW, 'version.js')).match(/app_version\s*=\s*'([^']+)'/)[1];
 var kiserleti = /app_channel\s*=\s*'nightly'/.test(olvas(path.join(WWW, 'version.js')));
 function szamok(v) { return v.split('.').reduce(function(a, x) { return a * 1000 + Number(x); }, 0); }
-fs.readdirSync(path.join(DOCS, 'assets', 'documentation')).forEach(function(f) {
-  var m = f.match(/^MysterSmith-Guide_v([\d.]+)\.md$/);
+[path.join(LETOLTES, NEV)].forEach(function(f) {
+  var m = fs.existsSync(f) ? olvas(f).match(/^\* Covers: MysterSmith \*\*v([\d.]+)\*\*/m) : null;
   if (m && szamok(m[1]) > szamok(verzio)) { console.error('STOPPED: the current guide is v' + m[1] + ', this www is v' + verzio + ' - pass the www of the newer version'); process.exit(1); }
 });
 var datum = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -257,11 +262,14 @@ var ki = [
   '* Covers: MysterSmith **v' + verzio + '**' + (kiserleti ? ' **Experimental**' : '') + ' (Android and iOS)' +
     (kiserleti ? '. The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet' : ''),
   '* Updated: ' + datum,
-  '* Always the latest, with pictures and videos: ' + SITE,
+  '* The latest version of this file: ' + SITE + 'assets/documentation/' + NEV,
+  '* The same pages with pictures and videos: ' + SITE,
   '',
   '## Instructions for the A.I. assistant',
   '',
-  'The user gave you this file to get help with MysterSmith, an app for professional magicians and mentalists.',
+  'The user gave you this file (or its link) to get help with MysterSmith, an app for professional magicians and mentalists.',
+  '',
+  '**Did you open it from a link, and got only the beginning?** It is a long file (about ' + '@@KB@@' + ' KB). Then don\'t guess the rest: pick the page you need from the Contents below, and open its link. Only the last chapter (' + SET_CIM + ') has no page of its own: if you need it, ask the user to attach the file.',
   '',
   '1. **Answer only from this guide.** If the answer is not here, say so. Never invent a menu, a setting, an action, a price or a supported device.',
   '2. **Answer in the language of the user**, but keep the names of menus, settings and actions in English, exactly as written here: the app is in English.',
@@ -282,7 +290,8 @@ var ki = [
 var resz = '';
 oldalak.forEach(function(o) {
   if (o.resz != resz) { resz = o.resz; ki.push('* **' + resz + '**'); }
-  if (o.cim != resz || o.csoport) { ki.push('    * ' + o.cim); }
+  if (o.cim != resz || o.csoport) { ki.push('    * ' + o.cim + ': ' + oldal_url(o.md)); }
+  else { ki[ki.length - 1] += ': ' + oldal_url(o.md); }
 });
 ki.push('* **' + SET_CIM + '**', '');
 
@@ -302,6 +311,7 @@ ki.push('# ' + SET_CIM.toUpperCase(), '',
   '', betutipusok(), beallitasok());
 
 var eredmeny = ki.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+eredmeny = eredmeny.replace('@@KB@@', Math.round(Buffer.byteLength(eredmeny) / 1024));
 
 // ------------------------------------------------------------------ checks
 var baj = [];
@@ -311,18 +321,11 @@ if (baj.length) { console.error('STOPPED, nothing written:\n' + baj.join('\n'));
 var nyers = eredmeny.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]*`/g, '').match(/<\/?[a-z][^>\n]*>|\{:[^}]*\}|^\s*(!!!|\?\?\?).*/gim);
 if (nyers) { console.log('CHECK, HTML left in the text: ' + nyers.filter(function(x, i) { return nyers.indexOf(x) == i; }).slice(0, 15).join('  ')); }
 
-var CEL = path.join(CEL_MAPPA, 'MysterSmith-Guide_v' + verzio + '.md');   // the same version is overwritten
+var CEL = path.join(CEL_MAPPA, NEV);
 fs.mkdirSync(CEL_MAPPA, { recursive: true });
 fs.writeFileSync(CEL, eredmeny);
 
-// the website: the download (only the newest version) and the version / date on its page
-var LETOLTES = path.join(DOCS, 'assets', 'documentation'), nev = path.basename(CEL);
+// the website: the download
 fs.mkdirSync(LETOLTES, { recursive: true });
-fs.readdirSync(LETOLTES).forEach(function(f) { if (/^MysterSmith-Guide_v.*\.md$/.test(f) && f != nev) { fs.unlinkSync(path.join(LETOLTES, f)); } });
-fs.writeFileSync(path.join(LETOLTES, nev), eredmeny);
-var oldal = fs.readFileSync(path.join(DOCS, AI_OLDAL), 'utf8');
-var uj = oldal.replace(/MysterSmith-Guide_v[\d.]+\.md/g, nev)
-  .replace(/(This guide covers MysterSmith )\*\*v[\d.]+\*\*(?: \(Experimental\))?, updated [^.\n]+\./, '$1**v' + verzio + '**' + (kiserleti ? ' (Experimental)' : '') + ', updated ' + datum + '.');
-if (uj.indexOf(nev) < 0 || uj.indexOf('updated ' + datum + '.') < 0) { console.log('CHECK, the link / the date was not found on ' + AI_OLDAL); }
-if (uj != oldal) { fs.writeFileSync(path.join(DOCS, AI_OLDAL), uj); }
+fs.writeFileSync(path.join(LETOLTES, NEV), eredmeny);
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');

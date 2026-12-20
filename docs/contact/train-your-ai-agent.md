@@ -7,9 +7,9 @@ date: 2026-12-19 16:00:00
 
 MysterSmith can do a lot, and finding the right settings for your own routine takes time. Your favorite A.I. assistant (**ChatGPT, Claude, Gemini...**) can help you with that: give it the **MysterSmith Guide**, and it answers your questions about the app, in your own language.
 
-**[⬇ Download the MysterSmith Guide](/assets/documentation/MysterSmith-Guide_v2.4.52.md){: .md-button .md-button--primary download="MysterSmith-Guide_v2.4.52.md" }**
+**[⬇ Download the MysterSmith Guide](/assets/documentation/MysterSmith-Guide.md){: .md-button .md-button--primary download="MysterSmith-Guide.md" }**
 
-This guide covers MysterSmith **v2.4.52** (Experimental), updated 19 December 2026.
+This is always the latest guide. The version of the app it covers and the date are at the top of the file.
 
 It is one text file with everything the A.I. needs: this whole website (without the pictures), the list of all actions, and the settings of the app. It also tells the A.I. how to help you: step by step, with the exact menu names.
 

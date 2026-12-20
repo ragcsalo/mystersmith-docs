@@ -2,3 +2,13 @@
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex"
 </IfModule>
+
+# without a type the server sent the .md files with no Content-Type, and an A.I. that gets the link may refuse it (2026-12-20)
+<FilesMatch "\.md$">
+  ForceType "text/plain; charset=utf-8"
+</FilesMatch>
+
+# the file had the version in its name until v2.4.52
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/assets/documentation/MysterSmith-Guide_v[0-9.]+\.md$ /assets/documentation/MysterSmith-Guide.md
+</IfModule>

@@ -2,13 +2,16 @@
 
 The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A.I. assistants.
 
-* Covers: MysterSmith **v2.4.52** **Experimental** (Android and iOS). The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet
-* Updated: 19 December 2026
-* Always the latest, with pictures and videos: https://mystersmith.info/
+* Covers: MysterSmith **v2.4.53** **Experimental** (Android and iOS). The **Stable** version can be older: what a page marks as "Experimental" may not be in it yet
+* Updated: 20 December 2026
+* The latest version of this file: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
+* The same pages with pictures and videos: https://mystersmith.info/
 
 ## Instructions for the A.I. assistant
 
-The user gave you this file to get help with MysterSmith, an app for professional magicians and mentalists.
+The user gave you this file (or its link) to get help with MysterSmith, an app for professional magicians and mentalists.
+
+**Did you open it from a link, and got only the beginning?** It is a long file (about 424 KB). Then don't guess the rest: pick the page you need from the Contents below, and open its link. Only the last chapter (All settings of the app) has no page of its own: if you need it, ask the user to attach the file.
 
 1. **Answer only from this guide.** If the answer is not here, say so. Never invent a menu, a setting, an action, a price or a supported device.
 2. **Answer in the language of the user**, but keep the names of menus, settings and actions in English, exactly as written here: the app is in English.
@@ -17,91 +20,91 @@ The user gave you this file to get help with MysterSmith, an app for professiona
 5. **Say what is needed:** an add-on, a subscription, a device, Android only or iOS only.
 6. **Planning a routine?** MysterSmith works in three steps: receive something (input), process it, send the result (output). First ask which devices, phone (Android / iPhone) and add-ons the user has, then suggest the trigger, the action and the output. Order of a setup from zero: account, devices, input settings, the trigger and its action, the look (CUSTOMIZE ...), a test, SAVE AS NEW, START ROUTINE. Mention the special needs of the devices too (e.g. a smart pen writes only on its own paper).
    Don't tell the user to change a setting whose default is already right: say that it is the default.
-7. If a menu described here is missing in the app, the app may be older than v2.4.52 (the version number is on the home screen), or the feature / device is not enabled yet. Ask whether the user has the Stable or the Experimental version (Settings -> APP VERSION -> Current release channel) before suggesting something that is only in the Experimental one.
+7. If a menu described here is missing in the app, the app may be older than v2.4.53 (the version number is on the home screen), or the feature / device is not enabled yet. Ask whether the user has the Stable or the Experimental version (Settings -> APP VERSION -> Current release channel) before suggesting something that is only in the Experimental one.
 8. Prices and offers can change: send the user to the order page or the subscription page for the current ones.
 9. If you can't solve the problem, suggest the Helpdesk Center: User Guide -> Report a Bug or Issue in the app.
 10. Never ask for passwords, PIN codes, API keys or activation codes.
 
 ## Contents
 
-* **Home**
+* **Home**: https://mystersmith.info/
 * **About MysterSmith**
-    * Download the app
-    * What can I do with MysterSmith?
-    * Free features for everyone
-    * What's new
-    * Upcoming features and routines
+    * Download the app: https://mystersmith.info/about-mystersmith/download-the-app/
+    * What can I do with MysterSmith?: https://mystersmith.info/about-mystersmith/explore/
+    * Free features for everyone: https://mystersmith.info/about-mystersmith/free-features/
+    * What's new: https://mystersmith.info/about-mystersmith/whats-new/
+    * Upcoming features and routines: https://mystersmith.info/about-mystersmith/upcoming-features/
 * **User Guide**
-    * Getting started
-    * Routines
-    * Triggers and actions
-    * Supported devices
-    * Text recognition
-    * A.I. text and drawing recognition
-    * The Doodle screen
-    * The SWIPE method
-    * Disguise screens
-    * Remotes, volume buttons and phone motion
-    * The WearOS watch app
-    * The Text Buffer
-    * The Image Buffer
-    * Templates and A.I. prompts
-    * Image templates
-    * Indexed lists
-    * Acronym word list
-    * A.I. drawings
-    * Display devices
-    * Printers
-    * The WEB-screen
-    * Virtual Dice
-    * Augmented Reality
-    * MysterBox
-    * PeekBoard firmware update
-    * WEB-polling and Send to API
+    * Getting started: https://mystersmith.info/user-guide/getting-started/
+    * Routines: https://mystersmith.info/user-guide/routines/
+    * Triggers and actions: https://mystersmith.info/user-guide/triggers-and-actions/
+    * Supported devices: https://mystersmith.info/user-guide/supported-devices/
+    * Text recognition: https://mystersmith.info/user-guide/text-recognition/
+    * A.I. text and drawing recognition: https://mystersmith.info/user-guide/ai-recognition/
+    * The Doodle screen: https://mystersmith.info/user-guide/doodle-screen/
+    * The SWIPE method: https://mystersmith.info/user-guide/swipe/
+    * Disguise screens: https://mystersmith.info/user-guide/disguise-screens/
+    * Remotes, volume buttons and phone motion: https://mystersmith.info/user-guide/remotes-and-volume-buttons/
+    * The WearOS watch app: https://mystersmith.info/user-guide/wearos/
+    * The Text Buffer: https://mystersmith.info/user-guide/text-buffer/
+    * The Image Buffer: https://mystersmith.info/user-guide/image-buffer/
+    * Templates and A.I. prompts: https://mystersmith.info/user-guide/templates-and-prompts/
+    * Image templates: https://mystersmith.info/user-guide/image-templates/
+    * Indexed lists: https://mystersmith.info/user-guide/indexed-lists/
+    * Acronym word list: https://mystersmith.info/user-guide/acronym/
+    * A.I. drawings: https://mystersmith.info/user-guide/ai-drawings/
+    * Display devices: https://mystersmith.info/user-guide/display-devices/
+    * Printers: https://mystersmith.info/user-guide/printers/
+    * The WEB-screen: https://mystersmith.info/user-guide/webscreen/
+    * Virtual Dice: https://mystersmith.info/user-guide/virtual-dice/
+    * Augmented Reality: https://mystersmith.info/user-guide/augmented-reality/
+    * MysterBox: https://mystersmith.info/user-guide/mysterbox/
+    * PeekBoard firmware update: https://mystersmith.info/user-guide/peekboard-firmware-update/
+    * WEB-polling and Send to API: https://mystersmith.info/user-guide/web-polling-and-send-to-api/
 * **Purchase add-ons**
-    * THE ORDER PAGE
-    * WEB-doodle
-    * External Displays
-    * API Access
-    * A.I. Features
-    * Advanced Input Methods
-    * Transformer
-    * Printers
-    * Image Buffer
-    * Prediction Photo
-    * Image Template Editor
-    * Audio Assistant
-    * Voice Recorder
-    * Offline text recognition
-    * Dictionary API
-    * PeekSmith add-ons & Electricks Cloud
+    * THE ORDER PAGE: https://mystersmith.info/purchase-add-ons/order-page/
+    * WEB-doodle: https://mystersmith.info/purchase-add-ons/web-doodle/
+    * External Displays: https://mystersmith.info/purchase-add-ons/external-displays/
+    * API Access: https://mystersmith.info/purchase-add-ons/api-access/
+    * A.I. Features: https://mystersmith.info/purchase-add-ons/ai-features/
+    * Advanced Input Methods: https://mystersmith.info/purchase-add-ons/advanced-inputs/
+    * Transformer: https://mystersmith.info/purchase-add-ons/transformer/
+    * Printers: https://mystersmith.info/purchase-add-ons/printers/
+    * Image Buffer: https://mystersmith.info/purchase-add-ons/image-buffer/
+    * Prediction Photo: https://mystersmith.info/purchase-add-ons/prediction-photo/
+    * Image Template Editor: https://mystersmith.info/purchase-add-ons/image-templates/
+    * Audio Assistant: https://mystersmith.info/purchase-add-ons/audio-assistant/
+    * Voice Recorder: https://mystersmith.info/purchase-add-ons/voice-recorder/
+    * Offline text recognition: https://mystersmith.info/purchase-add-ons/offline-recognition/
+    * Dictionary API: https://mystersmith.info/purchase-add-ons/dictionary-api/
+    * PeekSmith add-ons & Electricks Cloud: https://mystersmith.info/purchase-add-ons/peeksmith-addons-migration/
 * **Subscriptions**
-    * Subscription plans
-    * MINI subscription
-    * BASIC subscription
-    * PREMIUM subscription
-    * Free Gemini A.I.
-    * Credits reward
-    * Bonus: Alexa the mind reader
+    * Subscription plans: https://mystersmith.info/subscriptions/subscription-plans/
+    * MINI subscription: https://mystersmith.info/subscriptions/mini-subscription/
+    * BASIC subscription: https://mystersmith.info/subscriptions/basic-subscription/
+    * PREMIUM subscription: https://mystersmith.info/subscriptions/premium-subscription/
+    * Free Gemini A.I.: https://mystersmith.info/subscriptions/free-gemini/
+    * Credits reward: https://mystersmith.info/subscriptions/credits-reward/
+    * Bonus: Alexa the mind reader: https://mystersmith.info/subscriptions/alexa-mind-reader/
 * **Integrations**
-    * Bridge A.I.
-    * Send data to Inject
-    * Notarized
-    * Unknown Destination
+    * Bridge A.I.: https://mystersmith.info/integrations/bridge/
+    * Send data to Inject: https://mystersmith.info/integrations/inject-send/
+    * Notarized: https://mystersmith.info/integrations/notarized/
+    * Unknown Destination: https://mystersmith.info/integrations/unknown-destination/
 * **API documentation**
-    * WEB API - reading data
-    * WEB API - sending data
-    * HTTP Socket - send & receive
-    * Custom URL scheme
-    * List of available actions
+    * WEB API - reading data: https://mystersmith.info/api/web-api-get/
+    * WEB API - sending data: https://mystersmith.info/api/web-api-post/
+    * HTTP Socket - send & receive: https://mystersmith.info/api/http-socket/
+    * Custom URL scheme: https://mystersmith.info/api/custom-url-scheme/
+    * List of available actions: https://mystersmith.info/api/available-actions/
 * **Tutorial & DEMO videos**
-    * Tutorial videos
-    * Explanations by Avinash
+    * Tutorial videos: https://mystersmith.info/videos/tutorial-videos/
+    * Explanations by Avinash: https://mystersmith.info/videos/avinash-routines/
 * **F.A.Q.**
-    * F.A.Q. - read before you ask
+    * F.A.Q. - read before you ask: https://mystersmith.info/faq/answers/
 * **Contact**
-    * Contact
-    * Report issues/bugs
+    * Contact: https://mystersmith.info/contact/contact/
+    * Report issues/bugs: https://mystersmith.info/contact/report-issues/
 * **All settings of the app**
 
 # HOME
@@ -2434,8 +2437,8 @@ The spectator installs **nothing**: the camera is a simple web page, the same on
 >
 > It is the **same address for everybody**, and there is nothing on it about MysterSmith or about you. The marker itself tells the page what to show.
 
-> **For subscribers, from v2.4.52 of the Experimental version**
-> Augmented Reality comes with **every MysterSmith subscription** ([MINI, BASIC and PREMIUM](https://mystersmith.info/subscriptions/subscription-plans/)). At the moment it is only in the **Experimental** version, from **v2.4.52**. See [Download the app](https://mystersmith.info/about-mystersmith/download-the-app/) about the two versions.
+> **For subscribers, from v2.4.53 (Experimental: from v2.4.52)**
+> Augmented Reality comes with **every MysterSmith subscription** ([MINI, BASIC and PREMIUM](https://mystersmith.info/subscriptions/subscription-plans/)). It is in both versions of the app: **Stable** from **v2.4.53**, **Experimental** from **v2.4.52**. See [Download the app](https://mystersmith.info/about-mystersmith/download-the-app/) about the two versions.
 
 ### Your first marker, step by step
 
@@ -2561,7 +2564,7 @@ The phone needs an **internet connection**: the first opening downloads the page
 ### Troubleshooting
 
 > **I don't see AUGMENTED REALITY in the Settings**
-> It is in the **Experimental** version from **v2.4.52**, for **subscribers**. If you have just subscribed, restart the app while you are online and signed in.
+> It is for **subscribers**, from **v2.4.53** of the Stable version (**v2.4.52** of the Experimental). Update the app if yours is older. If you have just subscribed, restart the app while you are online and signed in.
 
 > **The camera doesn't start**
 > The spectator has to **allow** the camera. If they tapped *Don't allow*, the page has to be reloaded, or the camera has to be allowed for it in the settings of the browser. A page opened **inside another app** (Facebook, Instagram, Messenger...) often can't use the camera: open it in Safari or Chrome.
