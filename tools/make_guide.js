@@ -264,7 +264,6 @@ var ki = [
   '* Updated: ' + datum,
   '* The latest version of this file: ' + SITE + 'assets/documentation/' + NEV,
   '* The same pages with pictures and videos: ' + SITE,
-  '* For the users of the app. This text may be used to answer their questions, but **not to train A.I. models**.',
   '',
   '## Instructions for the A.I. assistant',
   '',

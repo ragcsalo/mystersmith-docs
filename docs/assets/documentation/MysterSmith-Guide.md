@@ -6,7 +6,6 @@ The complete guide of the **MysterSmith** app by Benke Smith, in one file, for A
 * Updated: 20 December 2026
 * The latest version of this file: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
 * The same pages with pictures and videos: https://mystersmith.info/
-* For the users of the app. This text may be used to answer their questions, but **not to train A.I. models**.
 
 ## Instructions for the A.I. assistant
 
