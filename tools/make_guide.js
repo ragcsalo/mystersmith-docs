@@ -62,8 +62,9 @@ function menu() {
   return ki;
 }
 
-// A page hidden from the search engines ("noindex: true": a robots meta in its HTML) can't be opened by Gemini, while the .md files can
-// (the user's test, 2026-12-20): such a page is a file too, and the Contents links that.
+// Gemini opens only the links in the user's message and the pages in Google's index (the user's test, 2026-12-20), so a page hidden from the
+// search engines ("noindex: true") is a file too, and the Contents links that. The links of these files have to be in the text the user
+// pastes: ask_ai.js ASK_AI_RESZEK in the app, and docs/contact/train-your-ai-agent.md - add a new hidden page there.
 function rejtett(md) { return /^---\n[\s\S]*?\nnoindex:\s*true\s*\n[\s\S]*?---\n/.test(olvas(path.join(DOCS, md))); }
 function rejtett_fajl(md) { return 'MysterSmith-Guide_' + path.posix.basename(md); }
 function ai_url(md) { return rejtett(md) ? LETOLTES_URL + rejtett_fajl(md) : oldal_url(md); }

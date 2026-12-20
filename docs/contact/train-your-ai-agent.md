@@ -17,10 +17,14 @@ It is one text file with everything the A.I. needs: this whole website (without 
 
 ## The quick way: give it the link
 
-Nothing to download: open a **new chat** in your A.I. app, paste this line, and write your question under it.
+Nothing to download: open a **new chat** in your A.I. app, paste this text, and write your question under it.
 
 ```
 Read this guide first: https://mystersmith.info/assets/documentation/MysterSmith-Guide.md
+These parts of it are in separate files, open them too if you need them:
+Settings of the app: https://mystersmith.info/assets/documentation/MysterSmith-Guide_settings-app.md
+Settings of the devices: https://mystersmith.info/assets/documentation/MysterSmith-Guide_settings-devices.md
+Augmented Reality: https://mystersmith.info/assets/documentation/MysterSmith-Guide_augmented-reality.md
 ```
 
 The A.I. reads the beginning of the guide, then opens the pages it needs.
