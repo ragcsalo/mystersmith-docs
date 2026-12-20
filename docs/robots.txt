@@ -1,0 +1,10 @@
+# The A.I. assistants of the users may read this website (the MysterSmith Guide too):
+# https://mystersmith.info/contact/train-your-ai-agent/
+User-agent: *
+Allow: /
+
+# Gemini opens a link only if this one is allowed
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://mystersmith.info/sitemap.xml
