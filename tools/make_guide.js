@@ -327,7 +327,12 @@ var CEL = path.join(CEL_MAPPA, NEV);
 fs.mkdirSync(CEL_MAPPA, { recursive: true });
 fs.writeFileSync(CEL, eredmeny);
 
-// the website: the download
-fs.mkdirSync(LETOLTES, { recursive: true });
-fs.writeFileSync(path.join(LETOLTES, NEV), eredmeny);
+// the website: the download, in the source (docs) and at once in the built site too, ready to upload without a build (user, 2026-12-20)
+var SITE_MAPPA = path.join(GYOKER, 'site', 'assets', 'documentation');
+[LETOLTES, SITE_MAPPA].forEach(function(m) {
+  fs.mkdirSync(m, { recursive: true });
+  fs.writeFileSync(path.join(m, NEV), eredmeny);
+});
+fs.copyFileSync(path.join(LETOLTES, '.htaccess'), path.join(SITE_MAPPA, '.htaccess'));
+console.log('to upload: ' + path.join(SITE_MAPPA, NEV));
 console.log(CEL + '\nv' + verzio + ', ' + oldalak.length + ' pages, ' + Math.round(Buffer.byteLength(eredmeny) / 1024) + ' KB, ' + eredmeny.split(/\s+/).length + ' words');
